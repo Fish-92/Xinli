@@ -65,16 +65,32 @@ function getSelOrLast(){
     return sel.getRangeAt(0);}
   return null;}
 function removeClsEverywhere(range,cls){
+  var root=range.commonAncestorContainer;
+  root=root.nodeType===3?root.parentNode:root;
+  if(root.querySelectorAll){
+    var els=[];
+    if(root.matches&&root.matches('.'+cls))els.push(root);
+    var all=root.querySelectorAll('.'+cls);
+    for(var i=0;i<all.length;i++)els.push(all[i]);
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(range.intersectsNode&&range.intersectsNode(el)){
+        while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);
+        el.parentNode.removeChild(el);
+      }
+    }
+    return;
+  }
   try{
-  var frag=range.extractContents();
-  var div=document.createElement('div');div.appendChild(frag);
-  var es=div.querySelectorAll('.'+cls);
-  for(var i=0;i<es.length;i++){var el=es[i];while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.parentNode.removeChild(el);}
-  var nodes=[];while(div.firstChild)nodes.push(div.firstChild);
-  var marker=document.createElement('span');marker.setAttribute('data-m','1');
-  range.insertNode(marker);
-  nodes.forEach(function(n){marker.parentNode.insertBefore(n,marker);});
-  marker.parentNode.removeChild(marker);
+    var frag=range.extractContents();
+    var div=document.createElement('div');div.appendChild(frag);
+    var es=div.querySelectorAll('.'+cls);
+    for(var i=0;i<es.length;i++){var el=es[i];while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.parentNode.removeChild(el);}
+    var nodes=[];while(div.firstChild)nodes.push(div.firstChild);
+    var marker=document.createElement('span');marker.setAttribute('data-m','1');
+    range.insertNode(marker);
+    nodes.forEach(function(n){marker.parentNode.insertBefore(n,marker);});
+    marker.parentNode.removeChild(marker);
   }catch(e){tip('这段结构复杂，请分小范围选择');}
 }
 function applyWrap(range,cls){
@@ -82,17 +98,23 @@ function applyWrap(range,cls){
   var span=document.createElement('span');span.className=cls;span.appendChild(frag);
   range.insertNode(span);
 }
-function done(t){window.getSelection().removeAllRanges();save();tip(t);}
+function keepSel(p,idx,cnt){var r2=document.createRange();r2.setStart(p,idx);r2.setEnd(p,idx+cnt);
+  var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r2);}
+function done(t,selNode){if(selNode){var s2=window.getSelection();var r2=document.createRange();
+  r2.selectNodeContents(selNode);s2.removeAllRanges();s2.addRange(r2);}
+  save();tip(t);}
 function toggleWrap(cls){
   var range=getSelOrLast();if(!range){tip('先选中文字（双击选词最快）');return;}
   var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
   var host=null;
   while(node&&node!==document.body){if(node.nodeType===1&&node.classList.contains(cls)){host=node;break;}node=node.parentNode;}
-  if(host){while(host.firstChild)host.parentNode.insertBefore(host.firstChild,host);host.parentNode.removeChild(host);done('已去除');return;}
+  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
+    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
+    keepSel(p,idx,cnt);save();tip('已去除');return;}
   try{
     var span=document.createElement('span');span.className=cls;
     range.surroundContents(span);
-    done('已应用');return;
+    done('已应用',span);return;
   }catch(e0){}
   try{
     var fragTest=range.cloneContents();
@@ -100,7 +122,7 @@ function toggleWrap(cls){
     var frag=range.extractContents();
     var sp2=document.createElement('span');sp2.className=cls;sp2.appendChild(frag);
     range.insertNode(sp2);
-    done('已应用');
+    done('已应用',sp2);
   }catch(e2){tip('跨表格/复杂结构，请小范围选择');}
 }
 function makeBlack(){
@@ -129,13 +151,13 @@ function toggleBold(){
   var host=null;
   while(node&&node!==document.body){
     if(node.nodeType===1&&/^(B|STRONG)$/.test(node.tagName)){host=node;break;}node=node.parentNode;}
-  if(host){
-    while(host.firstChild)host.parentNode.insertBefore(host.firstChild,host);host.parentNode.removeChild(host);
-    window.getSelection().removeAllRanges();save();tip('已取消加粗');return;}
+  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
+    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
+    keepSel(p,idx,cnt);save();tip('已取消加粗');return;}
   var frag=range.extractContents();
   var b=document.createElement('b');b.appendChild(frag);
   range.insertNode(b);
-  window.getSelection().removeAllRanges();save();tip('已加粗');
+  done('已加粗',b);
 }
 function clearGroup(list){
   var range=getSelOrLast();if(!range){tip('先选中文字');return;}
@@ -178,23 +200,30 @@ function exportHTML(){
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='心理学第一章_笔记.html';a.click();URL.revokeObjectURL(a.href);tip('已导出');
 }
-document.addEventListener('mousedown',function(e){
-  if(e.target.closest&&e.target.closest('#toolbar,#handle'))e.preventDefault();
-});
-document.addEventListener('touchstart',function(e){
-  if(e.target.closest&&e.target.closest('#toolbar,#handle'))e.preventDefault();
-},{passive:false});
-document.addEventListener('click',function(e){
-  if(e.target.closest&&e.target.closest('#handle')){openBar();return;}
-  var b=e.target.closest('button');if(!b)return;
+function handleBtn(b){
   if(b.dataset.c)toggleWrap(b.dataset.c);
   else if(b.dataset.cls)clearGroup(b.dataset.cls.split(','));
   else if(b.dataset.cmd==='bold')toggleBold();
   else if(b.dataset.cmd==='edit')focusEdit();
-  else if(b.dataset.cmd==='keyboard'){document.body.contentEditable='false';document.activeElement&&document.activeElement.blur();window.getSelection().removeAllRanges();tip('键盘已收起');}
-  else if(b.dataset.cmd==='close'){openBar();}
   else if(b.dataset.cmd==='save'){save();tip('已保存');}
   else if(b.dataset.cmd==='export')exportHTML();
+}
+document.addEventListener('mousedown',function(e){
+  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
+});
+document.addEventListener('touchstart',function(e){
+  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
+},{passive:false});
+document.addEventListener('touchend',function(e){
+  if(e.target.closest&&e.target.closest('#handle')){e.preventDefault();openBar();return;}
+  var b=e.target.closest('button');
+  if(b&&b.closest('#toolbar')){e.preventDefault();handleBtn(b);}
+},{passive:false});
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#handle')){openBar();return;}
+  var b=e.target.closest('button');if(!b)return;
+  if(b.closest('#toolbar'))return;
+  handleBtn(b);
 });
 (function restore(){
   var saved=null;try{saved=localStorage.getItem('psy_ch1');}catch(e){}
@@ -232,7 +261,6 @@ else document.addEventListener('DOMContentLoaded',__boot);
 <div id="toolbar" contenteditable="false">
 <div class="trow">
 <button data-cmd="edit">✏️ 打字（收起）</button>
-<button data-cmd="keyboard">⌨️ 收键盘</button>
 <span class="sep"></span>
 <button data-cmd="bold"><b>B 加粗</b></button>
 <button data-cls="rb,bb,gb">荧光✕</button>
