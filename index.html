@@ -27,11 +27,17 @@ summary{cursor:pointer;font-weight:bold;color:#000;font-size:17px}
 .b{color:#2b6cb0}
 .yb{background:#fff3a3;padding:0 4px;border-radius:3px}
 .hw{font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif}
-#handle{position:fixed;top:0;left:0;right:0;height:32px;background:#2b6cb0;color:#fff;
- text-align:center;line-height:32px;font-size:14px;z-index:9999;cursor:pointer;display:none}
-#toolbar{display:block;position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;
- border-bottom:2px solid #2b6cb0;padding:6px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:15px;z-index:9999}
-#toolbar.open{display:block}
+#handle{display:none;position:fixed;top:0;left:0;right:0;height:32px;background:#2b6cb0;color:#fff;
+ text-align:center;line-height:32px;font-size:14px;z-index:9999;cursor:pointer;-webkit-transform:translate3d(0,0,0)}
+#toolbar{display:block;position:fixed;top:0;left:0;right:0;z-index:9999;background:#fff;
+ border-bottom:2px solid #2b6cb0;padding:6px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:15px;-webkit-transform:translate3d(0,0,0)}
+#toolbar .trow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0}
+#toolbar button{border:1px solid #bbb;background:#f7f7f7;border-radius:5px;padding:6px 12px;font-size:15px;cursor:pointer;margin:0 1px}
+#toolbar button:active{background:#dde7f5}
+#toolbar .grp{border-left:1px solid #ddd;padding-left:6px}
+#toolbar .grp i{font-style:normal;color:#888;font-size:13px;margin-right:2px}
+#toolbar .sep{width:1px;height:22px;background:#ddd}
+#toolbar .info{margin-left:auto;color:#999;font-size:13px}
 body{padding-top:108px}
 </style>
 </head><body contenteditable="true">
@@ -41,353 +47,18 @@ body{padding-top:108px}
 <button data-cmd="edit">✏️ 打字（收起）</button>
 <span class="sep"></span>
 <button data-cmd="bold"><b>B 加粗</b></button>
-<button data-cls="rb,bb,gb">荧光✕</button>
-<button data-cls="ru,bu,gu">划线✕</button>
-<button data-cls="r,b,g">字色✕</button>
 <span class="sep"></span>
 <button data-cmd="save">💾 保存</button>
 <button data-cmd="export">⬇ 导出</button>
 </div>
 <div class="trow">
 <span class="grp"><i>荧光</i><button data-c="rb" style="background:#ffd9d9">红</button><button data-c="bb" style="background:#a6ccf8">蓝</button><button data-c="gb" style="background:#c9f2c9">绿</button></span>
-<span class="grp"><i>划线</i><button data-c="ru" class="ru">红</button><button data-c="bu">蓝</button><button data-c="gu">绿</button></span>
-<span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button></span>
-<span class="info" id="tip">双击选词→点格式键（有格式的再点=去除）</span>
-</div>
-</div>
-<div class="trow">
-<span class="grp"><i>荧光</i><button data-c="rb" style="background:#ffd9d9">红</button><button data-c="bb" style="background:#a6ccf8">蓝</button><button data-c="gb" style="background:#c9f2c9">绿</button></span>
-<span class="grp"><i>划线</i><button data-c="ru" class="ru">红</button><button data-c="bu">蓝</button><button data-c="gu">绿</button></span>
-<span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button></span>
+<span class="grp"><i>划线</i><button data-c="ru" class="ru">红</button><button data-c="bu">蓝</button><button data-c="gu" style="color:#1e8f3c">绿</button></span>
+<span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button><button data-c="k" style="color:#222;border:1px solid #999">黑</button></span>
 <span class="info" id="tip">双击选词→点格式键（有格式的再点=去除）</span>
 </div>
 </div>
 
-
-<h1>第一章　心理与心理学 <span class="page">（P226–P230）</span></h1>
-
-<details style="margin:14px 0;border:1px solid #bcd6f5;border-radius:8px;padding:6px 14px;background:#f7fafd">
-<summary style="cursor:pointer;font-weight:bold;color:#000;font-size:17px">🗺️ 章节思维导图</summary>
-<img class="map" src="p24.png">
-<img class="map" src="p25.png">
-<img class="map" src="p26.png">
-</details>
-
-<h2>第一节　心理学概述 <span style="float:right;font-size:14px">P226–P227</span></h2>
-
-<h3>一、心理学的研究对象<span class="r hw">（行为主义）</span></h3>
-<div class="kp"><span class="t">研究对象：</span><span class="bb">心理现象及其规律</span>。<span class="hw" style="color:#2b6cb0">发生发展规律</span>（心理学现象也可称为“<span class="bu">心理活动</span>”）
-<ul>
-<li><b>研究主体</b>：不仅包括<span class="bb">人</span><span class="hw" style="color:#2b6cb0">（主要研究“人”）</span>的心理，也包括<span class="bb">动物</span>的心理；</li>
-<li><b>研究范畴</b>：不仅包括<span class="bu">有意识</span>的活动<span class="note hw">（有目的有计划＋有大脑思考）</span>，也包括<span class="bu">无意识</span>的活动<span class="note hw">（无目的无计划＋无大脑思考）</span><span class="g hw" style="white-space:nowrap">（口误、梦）</span>。</li>
-</ul>
-<div class="hw" style="margin:2px 0 0;color:#1e8f3c">意识→觉知、反省</div></div>
-<ul>
-<li>彭聃龄《普通心理学》——探索<span class="ru">心理现象</span><span class="r hw">（内在）</span>与<span style="background:#ffd9d9;padding:0 3px;border-radius:3px">行为发生、发展</span><span class="r hw">（外在）</span>的规律是心理学的基本任务。<span class="r hw">（√）</span></li>
-<li class="q">【2018·55】心理学是研究心理现象及其规律的科学。</li>
-</ul>
-
-<h3>二、心理学的研究内容<span class="hw b">（包含关系＋概念区分＋地位）</span></h3>
-<table>
-<tr><td class="dim" rowspan="5">心理现象</td><td class="dim" rowspan="3">心理过程<span class="r hw">（共性）</span></td><td><span class="rb"><b>认知过程</b></span><span class="r hw">（最基本、由表及里）</span><span class="g"><span class="ru">（认识客观事物的过程）</span></span></td><td>感觉、知觉<span class="hw b">（浅）</span>、记忆、想象、思维<span class="hw b">（深）</span></td><td class="dim" rowspan="5"><span class="ru"><b>注意</b></span><br>（伴随状态）<span class="r hw">（心理状态、非独立）</span></td></tr>
-<tr><td><span class="rb"><b>情绪情感过程</b></span><span class="g"><span class="ru">（对客观事物的态度体验）</span></span></td><td></td></tr>
-<tr><td><span class="rb"><b>意志过程</b></span><span class="r hw">（努力）</span><span class="g">（确定目的，<span class="ru">克服困难</span>的过程）</span></td><td></td></tr>
-<tr><td class="dim" rowspan="2">个性心理</td><td><b>个性（<span class="bu">心理</span>）倾向性</b><span class="g">（从事活动的基本动力）</span><span class="hw b">（选择）</span></td><td><span class="rb"><b>需要、动机、兴趣</b></span><span class="r hw">（活跃的活动倾向）</span>｜理想、信念、世界观</td></tr>
-<tr><td><b>个性心理特征</b><span class="g">（多种心理特征的独特结合）</span></td><td>能力、气质、性格<span class="r hw">（稳定的、一贯的、活动中）</span></td></tr>
-</table>
-<ul>
-<li>一方面，个性心理是通过<span class="ru">心理过程</span>形成的；</li>
-<li>另一方面，已形成的个性又影响着心理过程，并在心理过程中得以表现，使人的各种心理过程总带有个人的色彩。</li>
-</ul>
-
-<h2>第二节　科学心理学发展 <span style="float:right;font-size:14px">P228–P229</span></h2>
-
-<h3>一、科学心理学的产生<span class="hw b">（人物）</span></h3>
-<ul>
-<li><span class="ru">亚里士多德</span>（BC 384年—BC 322年）：《<span class="bb">论灵魂</span>》是世界历史上<span class="bu"><b>第一部</b></span>论述各种心理现象的著作。
-<ul><li>植物的灵魂　动物的灵魂<br>（感觉、知觉）<span class="hw b">（高级·思维、推理）</span></li></ul></li>
-<li><span class="gu">哲学是父亲、生理学是母亲、生物学是媒人</span></li>
-<li><b><span class="rb">冯特</span></b>：医学博士<span class="r hw">①</span>，生理学讲师，心理学家
-<ul>
-<li><span class="hw" style="color:#1e8f3c">（一把气球）</span><span class="rb">1879</span>年心理学家在德国莱比锡大学建立了<span class="ru">世界上第一个心理实验室</span>，标志着心理学作为一门<span class="ru">独立的学科</span>的诞生<span class="hw" style="color:#1e8f3c">（科学）</span>，<span class="ru">冯特被称为</span>“<span class="rb">心理学之父</span>”。<span class="g gu">（补充：近代心理学奠基人之一）</span></li>
-<li><span class="hw b">②</span>《<b>生理心理学原理</b>》——心理学<span class="ru">独立宣言</span></li>
-</ul></li>
-</ul>
-
-<h3>二、西方主要心理学流派</h3>
-<ul>
-<li><span class="bu"><b>1. 构造主义心理学</b></span>　代表人物：<span class="bb">冯特</span>、<span class="bu">铁钦纳</span>　主要观点：
-<ul><li>①研究对象：直接经验/<span class="bu">意识</span><span class="hw b">（有意识）</span>　②研究内容：<span class="bu">意识的结构</span>——<span class="bu">感觉、意象、感情</span><span class="hw b">（知觉）（观念）（激情、情感）</span>三元素　③研究方法：实验内省法</li></ul></li>
-<li><b>2. <span class="bb">机能</span>主义心理学</b><span class="hw b">（实用主义哲学）</span>　代表人物：<span class="bb">詹姆斯</span><span class="hw b">（创始人）</span>、杜威、安吉尔　主要观点：
-<ul><li>①研究内容：<span class="bu">意识的作用与功能</span><span class="hw b">（有什么用？）</span>　②提出“<span class="bu">意识流</span>”概念。</li></ul></li>
-<li><b>3. 格式塔心理学（完形心理学）</b><span class="hw b">（整体）</span>　代表人物：韦特海默、考夫卡、<span class="bb">苛勒</span>　主要观点：
-<ul><li>研究内容：<span class="bu">反对将意识分为元素</span>，人的每一种经验都是一个<span class="bb">整体</span><span class="hw b">（优先）</span></li>
-<li>格式塔心理学也很重视<span class="bu">心理学实验</span>，他们在知觉、<span class="bu">学习、思维和问题解决</span>方面做了大量的研究，有重要的贡献。</li></ul></li>
-<li><span class="bu"><b>4. 行为主义心理学（第一势力）</b></span>　代表人物：<span class="bb">华生</span><span class="hw b">（反映心理、可测量）</span>　主要观点：
-<ul><li>①研究对象：反对研究<span class="bb">意识</span>，主张研究<span class="bu">行为</span><span class="hw b">（更客观）</span>；　②研究方法：反对内省法，主张<span class="bb">实验法</span><span class="hw b">（外铄论）</span></li>
-<li>③个体的行为不是与生俱来的，而是受环境因素影响被动习得的。　④由动物研究得到的行为的原理原则，同样可以用来解释人的行为。</li></ul></li>
-<li><b>5. <span class="bb">精神分析</span>心理学（<span class="bb">第二势力</span>）</b><span class="hw b">（研究方法）</span>　代表人物：<span class="bu">弗洛伊德</span>　主要观点：
-<ul><li>①研究对象：对<span class="bu">异常行为</span>的分析和<span class="bb">无意识</span>的研究<span class="hw b">（有意识、前意识、潜意识）</span><span class="hw" style="color:#1e8f3c">（口误）</span>；</li>
-<li>②人的一切个体和社会行为都源于心灵深处的<span class="gu">某种欲望和冲动</span>（<span class="bu">力比多、性欲冲动、生本能、死本能</span>）<span class="hw" style="color:#1e8f3c">（真相往往隐于表面之下）</span></li></ul></li>
-<li><b>6. 人本主义心理学（第三势力）</b><span class="hw b">（马斯洛·罗杰斯）</span>　代表人物：<span class="bb">马斯洛</span>、<span class="bb">罗杰斯</span>　主要观点：
-<ul><li>①研究对象：<span class="bu">正常人的复杂经验</span>，如需要、动机、价值、情感、潜能等；</li>
-<li>②研究如何<span class="bu">改善环境</span>以利于人性的充分发展，最终达到<span class="bu">自我实现</span>的境界<span class="hw b">（自我实现）</span>。</li></ul></li>
-<li><b>7. <span class="bb">认知</span>心理学</b><span class="hw b">（1967《认知心理学》）</span>　代表人物：皮亚杰、<span class="bb">奈塞尔</span>、加涅<span class="hw b">（现代认知心理学）</span>　主要观点：
-<ul><li>认知心理学研究人<span class="bu">获取知识</span>和<span class="bu">使用知识</span>的过程，它分为广义的和狭义的两种。</li>
-<li>广义：对人的<span class="bu">感觉、知觉、记忆、思维、想象</span>等心理过程的研究<span class="hw b">（第二章）</span>。</li>
-<li>狭义：指<span class="bb">信息加工心理学</span>，研究感官的信息<span class="bu">接收、储存、提取和运用</span>等过程，它把人看成一个信息加工系统，认为认知活动就是信息加工过程。</li></ul></li>
-</ul>
-<table>
-<tr><th></th><th>构造主义</th><th>机能主义</th></tr>
-<tr><td class="dim">研究对象</td><td><span class="bu">意识</span></td><td><span class="bu">意识</span></td></tr>
-<tr><td class="dim">研究内容</td><td><span class="bu">三元素</span>（是什么）</td><td><span class="bu">意识的作用与功能</span>（有什么用）</td></tr>
-<tr><td class="dim">意识的状态</td><td>静态的</td><td><span class="bu">动态</span>的（<span class="bu">意识流</span>）</td></tr>
-<tr><td class="dim">研究方法</td><td><span class="bu">实验内省法</span></td><td>实验内省法、观察、测验、调查</td></tr>
-</table>
-<table>
-<tr><th></th><th>行为主义</th><th>精神分析</th><th>人本主义</th></tr>
-<tr><td class="dim">研究对象</td><td>行为</td><td>无意识、异常行为</td><td>正常人的心理活动</td></tr>
-<tr><td class="dim">核心观点</td><td>从刺激和反应之间<span class="bu">客观</span>研究行为</td><td>人类一切行为都根源于无意识中的<span class="bu">欲望</span>和<span class="bu">冲动</span></td><td>人性中蕴藏着无限的<span class="bu">发展潜力</span></td></tr>
-<tr><td class="dim">研究方法</td><td>实验法</td><td>精神分析</td><td>个案法</td></tr>
-<tr><td class="dim">地位</td><td>第一势力</td><td>第二势力</td><td>第三势力</td></tr>
-</table>
-
-<h2>第三节　科学心理观 <span style="float:right;font-size:14px">P229–P230</span></h2>
-
-<h3>一、辩证唯物主义</h3>
-<ul>
-<li>1. 从心理产生的<b>物质基础</b>看：心理是脑的机能，<span class="bb">脑</span>是心理的器官；</li>
-<li>2. 从心理产生的<b>方式</b>看：<span class="r hw">一切</span>心理活动是<span class="bb">脑的反射</span><span class="hw" style="color:#1e8f3c">（eg：梦的产生就是脑的反射）</span></li>
-<li>3. 从心理<b>反映的内容</b>看：心理是人脑对<span class="bb">客观现实</span>主观能动的反应<span class="hw b">（臭豆腐）</span></li>
-</ul>
-<p class="page">（图2-17　简单反射弧）</p>
-
-<h3>二、心理是客观现实的反映<span class="yb">（心理反映的特点）</span></h3>
-<ul>
-<li><span class="bb">客观性</span>——<span class="bu">客观现实</span>是人的<span class="bu">心理活动的源泉和内容</span></li>
-<li><span class="bb">主观性</span>——心理是人脑对客观现实的主观映象<span class="hw b">（因人而异）</span><span class="hw" style="color:#1e8f3c">（一千个人眼中有一千个哈姆雷特）</span></li>
-<li><span class="bb">能动性</span>——心理是人脑对客观现实的能动反映<span class="hw b">（积极主动）</span></li>
-</ul>
-<table>
-<tr><td class="dim">心理的物质基础</td><td>脑是心理的器官，心理是脑的机能</td></tr>
-<tr><td class="dim">心理产生的方式</td><td>反射（一切心理活动）</td></tr>
-<tr><td class="dim">心理反映的内容</td><td>客观现实（特点：客观性、主观性、能动性）</td></tr>
-</table>
-
-<script>
-window.__errs=[];window.onerror=function(m,s,l){window.__errs.push(m+'@'+l);};
-var lastRange=null;
-function __boot(){
-function tip(t){var el=document.getElementById('tip');if(!el)return;el.textContent=t;
-  setTimeout(function(){el.textContent='双击选词→点格式键（有格式的再点=去除）';},1800);}
-function noteChildren(){return Array.prototype.filter.call(document.body.childNodes,function(n){
-  return !(n.nodeType===1&&(n.id==='toolbar'||n.id==='handle'));});}
-function save(){try{
-  var c=document.createElement('div');
-  noteChildren().forEach(function(n){c.appendChild(n.cloneNode(true));});
-  localStorage.setItem('psy_ch2',c.innerHTML);}catch(e){}}
-function getSel(){var sel=window.getSelection();if(!sel.rangeCount)return null;
-  var r=sel.getRangeAt(0);if(r.collapsed)return null;
-  if(!document.body.contains(r.commonAncestorContainer))return null;return r;}
-function getSelOrLast(){
-  var r=getSel();if(r)return r;
-  if(lastRange&&document.body.contains(lastRange.startContainer)){
-    var sel=window.getSelection();sel.removeAllRanges();sel.addRange(lastRange.cloneRange());
-    return sel.getRangeAt(0);}
-  return null;}
-function removeClsEverywhere(range,cls){
-  var root=range.commonAncestorContainer;
-  root=root.nodeType===3?root.parentNode:root;
-  if(root.querySelectorAll){
-    var els=[];
-    if(root.matches&&root.matches('.'+cls))els.push(root);
-    var all=root.querySelectorAll('.'+cls);
-    for(var i=0;i<all.length;i++)els.push(all[i]);
-    for(var i=0;i<els.length;i++){
-      var el=els[i];
-      if(range.intersectsNode&&range.intersectsNode(el)){
-        while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);
-        el.parentNode.removeChild(el);
-      }
-    }
-    return;
-  }
-  try{
-    var frag=range.extractContents();
-    var div=document.createElement('div');div.appendChild(frag);
-    var es=div.querySelectorAll('.'+cls);
-    for(var i=0;i<es.length;i++){var el=es[i];while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.parentNode.removeChild(el);}
-    var nodes=[];while(div.firstChild)nodes.push(div.firstChild);
-    var marker=document.createElement('span');marker.setAttribute('data-m','1');
-    range.insertNode(marker);
-    nodes.forEach(function(n){marker.parentNode.insertBefore(n,marker);});
-    marker.parentNode.removeChild(marker);
-  }catch(e){tip('这段结构复杂，请分小范围选择');}
-}
-function applyWrap(range,cls){
-  var frag=range.extractContents();
-  var span=document.createElement('span');span.className=cls;span.appendChild(frag);
-  range.insertNode(span);
-}
-function keepSel(p,idx,cnt){var r2=document.createRange();r2.setStart(p,idx);r2.setEnd(p,idx+cnt);
-  var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r2);}
-function done(t,selNode){if(selNode){var s2=window.getSelection();var r2=document.createRange();
-  r2.selectNodeContents(selNode);s2.removeAllRanges();s2.addRange(r2);}
-  save();tip(t);}
-function toggleWrap(cls){
-  var range=getSelOrLast();if(!range){tip('先选中文字（双击选词最快）');return;}
-  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
-  var host=null;
-  while(node&&node!==document.body){if(node.nodeType===1&&node.classList.contains(cls)){host=node;break;}node=node.parentNode;}
-  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
-    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
-    keepSel(p,idx,cnt);save();tip('已去除');return;}
-  try{
-    var span=document.createElement('span');span.className=cls;
-    range.surroundContents(span);
-    done('已应用',span);return;
-  }catch(e0){}
-  try{
-    var fragTest=range.cloneContents();
-    if(fragTest.querySelector&&fragTest.querySelector('.'+cls)){removeClsEverywhere(range,cls);done('已去除');return;}
-    var frag=range.extractContents();
-    var sp2=document.createElement('span');sp2.className=cls;sp2.appendChild(frag);
-    range.insertNode(sp2);
-    done('已应用',sp2);
-  }catch(e2){tip('跨表格/复杂结构，请小范围选择');}
-}
-function makeBlack(){
-  var range=getSelOrLast();if(!range){tip('先选中文字');return;}
-  ['r','b','g'].forEach(function(c){removeClsEverywhere(range,c);});
-  window.getSelection().removeAllRanges();save();tip('已归黑');
-}
-function clearFmt(){
-  var range=getSel();if(!range){tip('先选中文字');return;}
-  var frag=range.extractContents();
-  var div=document.createElement('div');div.appendChild(frag);
-  ['SPAN','B','STRONG','U','I','FONT','EM'].forEach(function(tag){
-    var els=div.querySelectorAll(tag);
-    for(var k=0;k<els.length;k++){var el=els[k];while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.parentNode.removeChild(el);}
-  });
-  var nodes=[];while(div.firstChild)nodes.push(div.firstChild);
-  var marker=document.createElement('span');marker.setAttribute('data-m','1');
-  range.insertNode(marker);
-  nodes.forEach(function(n){marker.parentNode.insertBefore(n,marker);});
-  marker.parentNode.removeChild(marker);
-  window.getSelection().removeAllRanges();save();tip('已清除格式');
-}
-function toggleBold(){
-  var range=getSelOrLast();if(!range){tip('先选中文字');return;}
-  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
-  var host=null;
-  while(node&&node!==document.body){
-    if(node.nodeType===1&&/^(B|STRONG)$/.test(node.tagName)){host=node;break;}node=node.parentNode;}
-  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
-    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
-    keepSel(p,idx,cnt);save();tip('已取消加粗');return;}
-  var frag=range.extractContents();
-  var b=document.createElement('b');b.appendChild(frag);
-  range.insertNode(b);
-  done('已加粗',b);
-}
-function clearGroup(list){
-  var range=getSelOrLast();if(!range){tip('先选中文字');return;}
-  list.forEach(function(c){removeClsEverywhere(range,c);});
-  window.getSelection().removeAllRanges();save();tip('已清除该类标记');
-}
-function openBar(){
-  document.body.contentEditable='false';
-  document.getElementById('toolbar').style.display='block';
-  document.getElementById('handle').style.display='none';
-  document.activeElement&&document.activeElement.blur();
-  window.getSelection().removeAllRanges();
-}
-function closeBar(){
-  document.getElementById('toolbar').style.display='none';
-  document.getElementById('handle').style.display='block';
-}
-function focusEdit(){
-  closeBar();
-  document.body.contentEditable='true';
-  document.body.focus();
-  var sel=window.getSelection();
-  if(lastRange&&document.body.contains(lastRange.startContainer)){
-    sel.removeAllRanges();sel.addRange(lastRange);tip('光标已回到上次位置，直接打字');return;}
-  var r=document.createRange();
-  var y=window.scrollY+Math.min(window.innerHeight*0.4,300);
-  var el=document.elementFromPoint(window.innerWidth/2,y);
-  if(el&&el!==document.body){el=el.closest('p,li,td,h1,h2,h3,div')||el;}
-  if(el&&el!==document.body&&document.body.contains(el)){
-    r.setStart(el,0);r.collapse(true);sel.removeAllRanges();sel.addRange(r);
-    tip('光标已定位在当前位置，直接打字');}
-  else{tip('已就绪，点一下正文放置光标');}
-}
-document.addEventListener('selectionchange',function(){
-  var sel=window.getSelection();
-  if(sel.rangeCount&&!sel.getRangeAt(0).collapsed)lastRange=sel.getRangeAt(0).cloneRange();
-});
-function exportHTML(){
-  var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='心理学第一章_笔记.html';a.click();URL.revokeObjectURL(a.href);tip('已导出');
-}
-function handleBtn(b){
-  if(b.dataset.c)toggleWrap(b.dataset.c);
-  else if(b.dataset.cls)clearGroup(b.dataset.cls.split(','));
-  else if(b.dataset.cmd==='bold')toggleBold();
-  else if(b.dataset.cmd==='edit')focusEdit();
-  else if(b.dataset.cmd==='save'){save();tip('已保存');}
-  else if(b.dataset.cmd==='export')exportHTML();
-}
-document.addEventListener('mousedown',function(e){
-  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
-});
-document.addEventListener('touchstart',function(e){
-  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
-},{passive:false});
-document.addEventListener('touchend',function(e){
-  if(e.target.closest&&e.target.closest('#handle')){e.preventDefault();openBar();return;}
-  var b=e.target.closest('button');
-  if(b&&b.closest('#toolbar')){e.preventDefault();handleBtn(b);}
-},{passive:false});
-document.addEventListener('click',function(e){
-  if(e.target.closest&&e.target.closest('#handle')){openBar();return;}
-  var b=e.target.closest('button');if(!b)return;
-  if(b.closest('#toolbar'))return;
-  handleBtn(b);
-});
-(function restore(){
-  var saved=null;try{saved=localStorage.getItem('psy_ch2');}catch(e){}
-  if(!saved)return;
-  noteChildren().forEach(function(n){document.body.removeChild(n);});
-  var tb=document.getElementById('toolbar');
-  var div=document.createElement('div');div.innerHTML=saved;
-  while(div.firstChild)document.body.insertBefore(div.firstChild,tb);
-  tip('已恢复上次编辑');
-})();
-document.getElementById('handle').style.display='none';
-document.body.contentEditable='false';
-function stickBar(){
-  var y=window.scrollY||document.documentElement.scrollTop||0;
-  var t=document.getElementById('toolbar'),hd=document.getElementById('handle');
-  if(!t)return;
-  var top=t.getBoundingClientRect().top;
-  if(top<-10&&y>0){
-    t.style.transform='translate3d(0,'+y+'px,0)';
-    if(hd)hd.style.transform='translate3d(0,'+y+'px,0)';
-  }else{
-    t.style.transform='';
-    if(hd)hd.style.transform='';
-  }
-}
-document.addEventListener('scroll',stickBar,{passive:true});
-window.addEventListener('resize',stickBar);
-stickBar();
-}
-if(document.readyState!=='loading')__boot();
-else document.addEventListener('DOMContentLoaded',__boot);
-</script>
-</body></html
 <h1>第二章　认知发展与教育 <span class="page">（P233–P268）</span></h1>
 
 <details><summary>🗺️ 章节思维导图</summary>
@@ -519,7 +190,7 @@ else document.addEventListener('DOMContentLoaded',__boot);
 <li>例子：①简笔画只有寥寥几根线条，但大脑把线条整合，直接知觉出完整人物形象。　②窥一斑而知全豹　③看一张被遮挡一部分的人脸，依旧认出是谁　④一首歌，换乐器演奏、换人唱，依旧听出是同一首歌</li>
 </ul>
 影响因素　客观：接近律、相似律、连续律、闭合律；主观：知识经验</li>
-<li><b>4. 恒常性</b>　客观事物本身不变，但知觉条件在一定范围内发生变化，人的知觉映像仍相对不变。
+<li><b>4. 恒常性</b>　<span class="rb">客观事物本身不变</span>，但知觉条件在一定范围内发生变化，人的知觉映像仍相对不变。
 <ul>
 <li>颜色恒常性——颜色不变：<span class="g">eg：一面红旗不管在白天或晚上，人们都会把它知觉为红色。</span></li>
 <li>亮度恒常性——亮度不变：<span class="g">eg：不管在暗处还是亮处，人还是把白粉笔知觉为白色、煤块知觉为黑色。</span></li>
@@ -533,7 +204,7 @@ else document.addEventListener('DOMContentLoaded',__boot);
 <tr><td class="dim">选择性</td><td>将对象优先从背景中提取出来</td><td>客观→强差动奇；主观→人主观因素</td></tr>
 <tr><td class="dim">理解性</td><td>已知经验，语词概括</td><td>知识经验、言语指导</td></tr>
 <tr><td class="dim">整体性</td><td>已知经验，部分综合为整体</td><td>客观→客观事物的空间位置（接近律、相似律、连续律、闭合律）；主观→人主观因素</td></tr>
-<tr><td class="dim">恒常性</td><td><span class="rb">对象不变</span>，条件发生变化，知觉映像不变</td><td>分类（颜色、明度、大小、形状）</td></tr>
+<tr><td class="dim">恒常性</td><td>对象不变，条件发生变化，知觉映像不变</td><td>分类（颜色、明度、大小、形状）</td></tr>
 </table>
 <ul>
 <li class="q">【牛刀小试】1. 小军在背诵课文时总是用横线将自己容易记错的地方标出来，这体现了知觉的（　）。A. 整体性 B. 理解性 C. 选择性 D. 恒常性　2. 变色龙会根据周围环境调节自身颜色，从而达到避免被人发觉的目的。这主要是利用了知觉的（　）A. 整体性 B. 选择性 C. 理解性 D. 恒常性　3. 一个人离我们越来越远，其在视网膜上的影像越小，可是我们认为她的身高没变，这符合知觉的（　）。A. 大小恒常性 B. 形状恒常性 C. 颜色恒常性 D. 亮度恒常性　【答案：C / B / A】</li>
@@ -571,7 +242,7 @@ else document.addEventListener('DOMContentLoaded',__boot);
 <tr><th>时间/编码方式</th><th>保持时间</th><th>容量大小</th><th>特点</th><th>编码方式</th><th>存储</th></tr>
 <tr><td class="dim">瞬时记忆</td><td>0.25-2秒</td><td>容量较大</td><td>形象鲜明、信息原始</td><td>视觉图像编码（主）和声像编码</td><td>引起注意</td></tr>
 <tr><td class="dim">短时记忆</td><td>1分钟以内</td><td>7±2个组块</td><td>意识清晰、易受干扰、操作性强</td><td>听觉编码（主）和视觉编码</td><td>复述</td></tr>
-<tr><td class="dim">长时记忆</td><td>保持时间长</td><td>容量无限</td><td>　</td><td>意义编码（主）（表象编码和语义编码）</td><td>陈述性记忆/程序性记忆、情景记忆/语义记忆</td></tr>
+<tr><td class="dim">长时记忆</td><td>保持时间长</td><td>容量无限 ⚠️（原文“容量有限无限”）</td><td>　</td><td>意义编码（主）（表象编码和语义编码）</td><td>陈述性记忆/程序性记忆、情景记忆/语义记忆</td></tr>
 </table>
 <ul>
 <li>按内容和经验的对象　<span class="bb">形象记忆</span><span class="hw b">（外部特征）</span>：以感知过的事物的形象为内容的记忆<span class="hw b">（视听形象、听觉形象）</span><span class="hw" style="color:#1e8f3c">（味觉、嗅觉）</span>；逻辑记忆：以词语所概括的<span class="bu">事物之间的关系、事物之间的意义和性质</span>为内容的记忆<span class="hw" style="color:#1e8f3c">（公式 S=v·t）</span>；情绪记忆：曾经体验过的<span class="bu">情绪情感</span>为内容的记忆<span class="hw" style="color:#1e8f3c">（心有余悸）</span><span class="hw" style="color:#1e8f3c">（开心）</span>；动作记忆：以<span class="bu">做过的运动或动作</span>为内容的记忆<span class="hw" style="color:#1e8f3c">（游泳、跳操）</span><span class="hw b">（人、自己）</span></li>
@@ -595,8 +266,8 @@ else document.addEventListener('DOMContentLoaded',__boot);
 <p><b>（一）识记</b></p>
 <table>
 <tr><th>分类标准</th><th>类型</th><th>定义</th></tr>
-<tr><td class="dim" rowspan="2">有无目的</td><td>无意识记</td><td><span class="ru">没有预定目的</span>，不<span class="ru">借助方法</span>和<span class="ru">意志力</span>、<span class="ru">自然而然</span></td></tr>
-<tr><td>有意识记</td><td><span class="ru">有明确目的</span>，<span class="ru">有方法</span>、<span class="ru">有意志力</span>的</td></tr>
+<tr><td class="dim" rowspan="2">有无目的</td><td>无意识记</td><td>没有预定目的，不借助方法和意志力、自然而然</td></tr>
+<tr><td>有意识记</td><td>有明确目的，有方法、有意志力的</td></tr>
 <tr><td class="dim" rowspan="2">识记材料性质/方法</td><td>机械识记</td><td>简单、重复/根据材料的外部联系</td></tr>
 <tr><td>意义识记</td><td>理解/根据材料的内部联系</td></tr>
 </table>
@@ -769,8 +440,8 @@ else document.addEventListener('DOMContentLoaded',__boot);
 </table>
 任何注意必须以时间的紧张成为前提，而且也只能是有限的时间内保持这种紧张。在这种紧张状态下，时间过长就会引起疲劳，使注意出现动摇。</li>
 <li>（三）注意的分配<span class="r hw">（有条件的（√））</span>　<span class="r hw">（引发条件）</span>①主观：同时进行几种活动至少有一种是<span class="rb">熟练</span>的；同时进行的几种活动<span class="ru">之间存在一定的关系</span><span class="r hw">（有联系）</span>　②客观：　</li>
-<li>（四）注意的转移　影响因素　①原来注意的强度　②新的注意对象的特点　③个体神经过程的灵活性　④已有的注意习惯　相互联系：①注意的转移不同于注意的分散，转移是根据任务的需要主动地、有目的地把注意转向新的对象，使一种活动合理地被另一种活动所代替；注意的分散是在需要注意稳定的时候，受到无关刺激的干扰，使注意离开需要注意的对象　②注意的转移与注意的分配紧密联系</li>
-<li>注意转移vs注意分散　<span class="r hw">（分心：性质、本质是不同的）</span><span class="ru">注意的转移</span>是根据任务的需要<span class="ru">主动地</span>、有目的地把注意转向新的对象；注意的分散是在需要注意稳定的时候，受到无关刺激的干扰，使注意离开需要注意的对象<span class="r hw">（主动—被动、有意识—无意识、积极—消极）</span></li>
+<li>（四）注意的转移　影响因素　①原来注意的强度　②新的注意对象的特点　③个体神经过程的灵活性　④已有的注意习惯　相互联系：①<span class="r hw">（分心：性质、本质是不同的）</span><span class="ru">注意的转移不同于注意的分散，转移是根据任务的需要主动地</span>、有目的地把注意转向新的对象<span class="r hw">（主动—被动、有意识—无意识、积极—消极）</span>，使一种活动合理地被另一种活动所代替；注意的分散是在需要注意稳定的时候，受到无关刺激的干扰，使注意离开需要注意的对象　②注意的转移与注意的分配紧密联系</li>
+<li>注意转移vs注意分散　注意的转移是根据任务的需要主动地、有目的地把注意转向新的对象；注意的分散是在需要注意稳定的时候，受到无关刺激的干扰，使注意离开需要注意的对象</li>
 <li class="q">【牛刀小试】1. 学生边听讲边做笔记，这种现象属于（　）。A. 注意的分配 B. 注意的转移 C. 注意的动摇 D. 注意的广度　2. 教师讲课时，为了吸引学生的注意，语调要抑扬顿挫，语音高低起伏，同时配合适当的手势。其目的是（　）。A. 引起学生的无意注意 B. 引起学生的有意注意 C. 引起学生的有意后注意 D. 引导学生进入有意后注意的状态　3. 上课时，有个别学生经常会不由自主地开始开小差，这种注意属于（　）。A. 注意的转移 B. 注意的分散 C. 注意的动摇 D. 注意的分配　【答案：A / A / B】</li>
 </ul>
 <p><b>四、注意规律在教学中的运用</b></p>
@@ -790,4 +461,190 @@ else document.addEventListener('DOMContentLoaded',__boot);
 <li class="q">【牛刀小试】1. 学生对于考试或比赛的紧张，属于（　）。A. 心境 B. 激情 C. 应激 D. 理智感　2. 有些学生学习成绩不错，但天天静不下心来学习，坐不住。教师在帮助这类学生时，应更加注意培养其（　）。A. 注意的分配 B. 注意的稳定性 C. 注意的转移 D. 注意的广度　3.【2026上教资】什么是注意？注意的品质有哪些？（辨析题）</li>
 </ul>
 
+<script>
+window.__errs=[];window.onerror=function(m,s,l){window.__errs.push(m+'@'+l);};
+var lastRange=null;
+function __boot(){
+function tip(t){var el=document.getElementById('tip');if(!el)return;el.textContent=t;
+  setTimeout(function(){el.textContent='双击选词→点格式键（有格式的再点=去除）';},1800);}
+function noteChildren(){return Array.prototype.filter.call(document.body.childNodes,function(n){
+  return !(n.nodeType===1&&(n.id==='toolbar'||n.id==='handle'));});}
+function save(){try{
+  var c=document.createElement('div');
+  noteChildren().forEach(function(n){c.appendChild(n.cloneNode(true));});
+  localStorage.setItem('psy_ch2',c.innerHTML);}catch(e){}}
+function getSel(){var sel=window.getSelection();if(!sel.rangeCount)return null;
+  var r=sel.getRangeAt(0);if(r.collapsed)return null;
+  if(!document.body.contains(r.commonAncestorContainer))return null;return r;}
+function keepSel(p,idx,cnt){var r2=document.createRange();r2.setStart(p,idx);r2.setEnd(p,idx+cnt);
+  var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r2);}
+function done(t,selNode){if(selNode){var s2=window.getSelection();var r2=document.createRange();
+  r2.selectNodeContents(selNode);s2.removeAllRanges();s2.addRange(r2);}
+  save();tip(t);}
+function removeClsEverywhere(range,cls){
+  var root=range.commonAncestorContainer;
+  root=root.nodeType===3?root.parentNode:root;
+  if(root.querySelectorAll){
+    var els=[];
+    if(root.matches&&root.matches('.'+cls))els.push(root);
+    var all=root.querySelectorAll('.'+cls);
+    for(var i=0;i<all.length;i++)els.push(all[i]);
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(range.intersectsNode&&range.intersectsNode(el)){
+        while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);
+        el.parentNode.removeChild(el);
+      }
+    }
+    return;
+  }
+  try{
+    var frag=range.extractContents();
+    var div=document.createElement('div');div.appendChild(frag);
+    var es=div.querySelectorAll('.'+cls);
+    for(var i=0;i<es.length;i++){var el=es[i];while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.parentNode.removeChild(el);}
+    var nodes=[];while(div.firstChild)nodes.push(div.firstChild);
+    var marker=document.createElement('span');marker.setAttribute('data-m','1');
+    range.insertNode(marker);
+    nodes.forEach(function(n){marker.parentNode.insertBefore(n,marker);});
+    marker.parentNode.removeChild(marker);
+  }catch(e){tip('这段结构复杂，请分小范围选择');}
+}
+function toggleWrap(cls){
+  var range=getSel();if(!range){tip('先选中文字（双击选词最快）');return;}
+  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
+  var host=null;
+  while(node&&node!==document.body){if(node.nodeType===1&&node.classList.contains(cls)){host=node;break;}node=node.parentNode;}
+  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
+    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
+    keepSel(p,idx,cnt);save();tip('已去除');return;}
+  try{
+    var span=document.createElement('span');span.className=cls;
+    range.surroundContents(span);
+    done('已应用',span);return;
+  }catch(e0){}
+  try{
+    var fragTest=range.cloneContents();
+    if(fragTest.querySelector&&fragTest.querySelector('.'+cls)){removeClsEverywhere(range,cls);done('已去除');return;}
+    var frag=range.extractContents();
+    var sp2=document.createElement('span');sp2.className=cls;sp2.appendChild(frag);
+    range.insertNode(sp2);
+    done('已应用',sp2);
+  }catch(e2){tip('跨表格/复杂结构，请小范围选择');}
+}
+function makeBlack(){
+  var range=getSel();if(!range){tip('先选中文字');return;}
+  ['r','b','g'].forEach(function(c){removeClsEverywhere(range,c);});
+  window.getSelection().removeAllRanges();save();tip('已归黑');
+}
+function toggleBold(){
+  var range=getSel();if(!range){tip('先选中文字');return;}
+  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
+  var host=null;
+  while(node&&node!==document.body){
+    if(node.nodeType===1&&/^(B|STRONG)$/.test(node.tagName)){host=node;break;}node=node.parentNode;}
+  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
+    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
+    keepSel(p,idx,cnt);save();tip('已取消加粗');return;}
+  var frag=range.extractContents();
+  var b=document.createElement('b');b.appendChild(frag);
+  range.insertNode(b);
+  done('已加粗',b);
+}
+function openBar(){
+  document.body.contentEditable='false';
+  document.getElementById('toolbar').style.display='block';
+  document.getElementById('handle').style.display='none';
+  document.activeElement&&document.activeElement.blur();
+  window.getSelection().removeAllRanges();
+}
+function closeBar(){
+  document.getElementById('toolbar').style.display='none';
+  document.getElementById('handle').style.display='block';
+}
+function focusEdit(){
+  closeBar();
+  document.body.contentEditable='true';
+  document.body.focus();
+  var sel=window.getSelection();
+  if(lastRange&&document.body.contains(lastRange.startContainer)){
+    sel.removeAllRanges();sel.addRange(lastRange);tip('光标已回到上次位置，直接打字');return;}
+  var r=document.createRange();
+  var y=window.scrollY+Math.min(window.innerHeight*0.4,300);
+  var el=document.elementFromPoint(window.innerWidth/2,y);
+  if(el&&el!==document.body){el=el.closest('p,li,td,h1,h2,h3,div')||el;}
+  if(el&&el!==document.body&&document.body.contains(el)){
+    r.setStart(el,0);r.collapse(true);sel.removeAllRanges();sel.addRange(r);
+    tip('光标已定位在当前位置，直接打字');}
+  else{tip('已就绪，点一下正文放置光标');}
+}
+document.addEventListener('selectionchange',function(){
+  var sel=window.getSelection();
+  if(sel.rangeCount&&!sel.getRangeAt(0).collapsed)lastRange=sel.getRangeAt(0).cloneRange();
+});
+function exportHTML(){
+  var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='心理学第二章_笔记.html';a.click();URL.revokeObjectURL(a.href);tip('已导出');
+}
+function handleBtn(b){
+  if(b.dataset.c==='k'){makeBlack();return;}
+  if(b.dataset.c)toggleWrap(b.dataset.c);
+  else if(b.dataset.cmd==='bold')toggleBold();
+  else if(b.dataset.cmd==='edit')focusEdit();
+  else if(b.dataset.cmd==='save'){save();tip('已保存');}
+  else if(b.dataset.cmd==='export')exportHTML();
+}
+document.addEventListener('mousedown',function(e){
+  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
+});
+document.addEventListener('touchstart',function(e){
+  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
+},{passive:false});
+document.addEventListener('touchend',function(e){
+  if(e.target.closest&&e.target.closest('#handle')){e.preventDefault();openBar();return;}
+  var b=e.target.closest('button');
+  if(b&&b.closest('#toolbar')){e.preventDefault();handleBtn(b);}
+},{passive:false});
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#handle')){openBar();return;}
+  var b=e.target.closest('button');if(!b)return;
+  if(b.closest('#toolbar'))return;
+  handleBtn(b);
+});
+(function restore(){
+  var saved=null;try{saved=localStorage.getItem('psy_ch2');}catch(e){}
+  if(!saved)return;
+  if(saved.indexOf('感觉')<0||saved.indexOf('记忆')<0){try{localStorage.removeItem('psy_ch2');}catch(e){}return;}
+  try{
+    noteChildren().forEach(function(n){document.body.removeChild(n);});
+    var tb2=document.getElementById('toolbar');
+    var div=document.createElement('div');div.innerHTML=saved;
+    ['toolbar','handle'].forEach(function(id){var el=div.querySelector('#'+id);if(el&&el.parentNode)el.parentNode.removeChild(el);});
+    while(div.firstChild)document.body.insertBefore(div.firstChild,tb2);
+    tip('已恢复上次编辑');
+  }catch(e){try{localStorage.removeItem('psy_ch2');}catch(e2){}location.reload();}
+})();
+document.getElementById('handle').style.display='none';
+document.body.contentEditable='false';
+function stickBar(){
+  var y=window.scrollY||document.documentElement.scrollTop||0;
+  var t=document.getElementById('toolbar'),hd=document.getElementById('handle');
+  if(!t)return;
+  var top=t.getBoundingClientRect().top;
+  if(top<-10&&y>0){
+    t.style.transform='translate3d(0,'+y+'px,0)';
+    if(hd)hd.style.transform='translate3d(0,'+y+'px,0)';
+  }else{
+    t.style.transform='';
+    if(hd)hd.style.transform='';
+  }
+}
+document.addEventListener('scroll',stickBar,{passive:true});
+window.addEventListener('resize',stickBar);
+stickBar();
+}
+if(document.readyState!=='loading')__boot();
+else document.addEventListener('DOMContentLoaded',__boot);
+</script>
 </body></html>
