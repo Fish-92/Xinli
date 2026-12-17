@@ -627,20 +627,17 @@ function toggleBold(){
 function toggleDot(){
  var range=getSel();if(!range){tip('先选中文字（双击选词最快）');return;}
  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
- var liHost=null;var n2=node;
- while(n2&&n2!==document.body){if(n2.tagName==='LI'){liHost=n2;break;}n2=n2.parentNode;}
- if(liHost){
-  var ul=liHost.parentNode;
-  if(ul&&ul.getAttribute('data-dot')==='1'){
-   var p=ul.parentNode;
-   var frag=document.createDocumentFragment();
-   while(liHost.firstChild)frag.appendChild(liHost.firstChild);
-   frag.appendChild(document.createElement('br'));
-   if(ul.children.length>1){p.insertBefore(frag,ul);}
-   else{p.insertBefore(frag,ul);p.removeChild(ul);}
-   window.getSelection().removeAllRanges();save();tip('已取消圆点');return;
-  }
-  tip('这段已在圆点列表里，未改动');return;
+ var li=null;var n2=node;
+ while(n2&&n2!==document.body){if(n2.tagName==='LI'){li=n2;break;}n2=n2.parentNode;}
+ if(li){
+  if(li.classList.contains('q')){tip('牛刀小试题目不能去圆点');return;}
+  var ul=li.parentNode;var p=ul.parentNode;
+  var frag=document.createDocumentFragment();
+  while(li.firstChild)frag.appendChild(li.firstChild);
+  frag.appendChild(document.createElement('br'));
+  if(ul.children.length>1){p.insertBefore(frag,ul);}
+  else{p.insertBefore(frag,ul);p.removeChild(ul);}
+  window.getSelection().removeAllRanges();save();tip('已取消圆点');return;
  }
  try{
   var li2=document.createElement('li');range.surroundContents(li2);
