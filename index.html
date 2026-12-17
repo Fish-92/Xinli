@@ -635,7 +635,7 @@ function toggleDot(){
   var frag=document.createDocumentFragment();
   while(li.firstChild)frag.appendChild(li.firstChild);
   frag.appendChild(document.createElement('br'));
-  if(ul.children.length>1){p.insertBefore(frag,ul);}
+  if(ul.children.length>1){ul.insertBefore(frag,li);ul.removeChild(li);}
   else{p.insertBefore(frag,ul);p.removeChild(ul);}
   window.getSelection().removeAllRanges();save();tip('已取消圆点');return;
  }
