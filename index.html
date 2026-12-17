@@ -35,6 +35,8 @@ body{padding-top:36px}
 #etool button{border:1px solid #bbb;background:#f7f7f7;border-radius:5px;padding:8px 14px;font-size:15px;margin-right:8px}
 
 .k{color:#222}
+
+th{text-align:center}
 </style>
 </head><body>
 <h1>第二章　认知发展与教育 <span class="page">（P233–P268）</span></h1>
@@ -499,13 +501,16 @@ body{padding-top:36px}
 
 <div id="ehandle" contenteditable="false" onclick="var e=document.getElementById('etool');e.style.display=e.style.display==='block'?'none':'block';">✎ 编辑工具（点我展开）</div>
 <div id="etool" contenteditable="false">
-<div style="margin:2px 0">
+<div id="rowA" style="margin:2px 0">
 <button onclick="tgl()">⌨️ 打字</button>
 <button onclick="insTable()">▦ 加表格</button>
 <button onclick="insQ()">❓ 加牛刀小试</button>
 <button onclick="exp()">⬇ 导出</button>
+<button onclick="showFmt()" style="margin-left:12px">🎨 格式 ▸</button>
+<span style="color:#999;font-size:12px">先点文中位置再插入</span>
 </div>
-<div style="margin:3px 0">
+<div id="rowB" style="margin:3px 0;display:none">
+<button onclick="showIns()">◂ 返回</button>
 <button onclick="fmtB()"><b>B 加粗</b></button>
 <i style="color:#888;font-size:12px">荧光</i>
 <button class="rb" onclick="fmt('rb')">红</button><button class="bb" onclick="fmt('bb')">蓝</button><button class="gb" onclick="fmt('gb')">绿</button><button class="yb" onclick="fmt('yb')">黄</button>
@@ -513,15 +518,17 @@ body{padding-top:36px}
 <button class="ru" onclick="fmt('ru')">红</button><button class="bu" onclick="fmt('bu')">蓝</button><button class="gu" onclick="fmt('gu')">绿</button>
 <i style="color:#888;font-size:12px">字色</i>
 <button style="color:#d63031" onclick="fmt('r')">红</button><button style="color:#2b6cb0" onclick="fmt('b')">蓝</button><button style="color:#1e8f3c" onclick="fmt('g')">绿</button><button style="color:#222;border:1px solid #999" onclick="fmt('k')">黑</button>
-<span style="color:#999;font-size:12px">双击选词后点格式键，再点=去除</span>
-</div>
-</div>
+<span style="color:#999;font-size:12px">双击选词再点格式（不弹键盘），再点=去除</span>
+</div></div>
 <script>
 function tgl(){var b=document.body;var on=b.getAttribute('contenteditable')==='true';b.setAttribute('contenteditable',on?'false':'true');}
 function insTable(){document.body.setAttribute('contenteditable','true');var r=prompt('表格行数(不含表头)','2');if(r===null)return;var c=prompt('表格列数','3');if(c===null)return;r=Math.min(Math.max(parseInt(r)||2,1),15);c=Math.min(Math.max(parseInt(c)||3,1),6);var h='<table><tr>';for(var i=0;i<c;i++){h+='<th>　</th>';}h+='</tr>';for(var j=0;j<r;j++){h+='<tr>';for(var i=0;i<c;i++){h+='<td></td>';}h+='</tr>';}h+='</table><p><br></p>';document.execCommand('insertHTML',false,h);}
 function insQ(){document.body.setAttribute('contenteditable','true');var h='<ul><li class="q">【牛刀小试】<br>1. 　（<b class="ans">　</b>）<br>A. <br>B. <br>C. <br>D. </li></ul><p><br></p>';document.execCommand('insertHTML',false,h);}
 function exp(){var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='心理学第二章笔记.html';document.body.appendChild(a);a.click();a.remove();}
-function fmtB(){document.body.setAttribute('contenteditable','true');document.execCommand('bold');}
-function fmt(cls){document.body.setAttribute('contenteditable','true');var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){alert('先双击选中文字');return;}var txt=sel.toString();if(!txt)return;var range=sel.getRangeAt(0);var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;var dot=cls.split(' ').join('.');var host=(el.closest)?el.closest('span.'+dot):null;if(host){var p=host.parentNode;while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);return;}document.execCommand('insertHTML',false,'<span class="'+cls+'">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>');}
+function showFmt(){document.getElementById('rowA').style.display='none';document.getElementById('rowB').style.display='block';}
+function showIns(){document.getElementById('rowB').style.display='none';document.getElementById('rowA').style.display='block';}
+function withEdit(fn){var b=document.body;var wasOn=b.getAttribute('contenteditable')==='true';if(!wasOn)b.setAttribute('contenteditable','true');fn();if(!wasOn)b.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}
+function fmtB(){withEdit(function(){document.execCommand('bold');});}
+function fmt(cls){withEdit(function(){var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){alert('先双击选中文字');return;}var txt=sel.toString();if(!txt)return;var range=sel.getRangeAt(0);var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;var dot=cls.split(' ').join('.');var host=(el.closest)?el.closest('span.'+dot):null;if(host){var p=host.parentNode;while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);return;}document.execCommand('insertHTML',false,'<span class="'+cls+'">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>');});}
 </script>
 </body></html></html>
