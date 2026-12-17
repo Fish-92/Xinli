@@ -29,17 +29,23 @@ summary{cursor:pointer;font-weight:bold;color:#000;font-size:17px}
 .gu{text-decoration:underline;text-decoration-color:#1e8f3c;text-underline-offset:3px;text-decoration-thickness:2px}
 .ans{color:#2b6cb0;font-weight:bold}
 
-body{padding-top:70px}
+
 
 .k{color:#222}
 
 th,td{text-align:center}
 
-#hA{position:fixed;top:0;left:0;right:0;height:32px;background:#2b6cb0;color:#fff;text-align:center;line-height:32px;font-size:14px;z-index:9999;cursor:pointer;-webkit-transform:translate3d(0,0,0)}
-#hB{position:fixed;top:32px;left:0;right:0;height:32px;background:#2b6cb0;color:#fff;text-align:center;line-height:32px;font-size:14px;z-index:9999;cursor:pointer;-webkit-transform:translate3d(0,0,0)}
-#pA{display:none;position:fixed;top:32px;left:0;right:0;background:#fff;border-bottom:2px solid #2b6cb0;padding:8px;z-index:9998;font-size:15px;-webkit-transform:translate3d(0,0,0)}
-#pB{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:2px solid #2b6cb0;padding:8px;z-index:9998;font-size:15px;-webkit-transform:translate3d(0,0,0)}
-#pA button,#pB button{border:1px solid #bbb;background:#f7f7f7;border-radius:5px;padding:8px 14px;font-size:15px;margin-right:8px}
+
+body{padding-top:108px}
+#handle{display:none;position:fixed;top:0;left:0;right:0;height:32px;background:#2b6cb0;color:#fff;text-align:center;line-height:32px;font-size:14px;z-index:9999;cursor:pointer;-webkit-transform:translate3d(0,0,0)}
+#toolbar{display:block;position:fixed;top:0;left:0;right:0;z-index:9999;background:#fff;border-bottom:2px solid #2b6cb0;padding:6px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:15px;-webkit-transform:translate3d(0,0,0)}
+#toolbar .trow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0}
+#toolbar button{border:1px solid #bbb;background:#f7f7f7;border-radius:5px;padding:6px 12px;font-size:15px;cursor:pointer;margin:0 1px}
+#toolbar button:active{background:#dde7f5}
+#toolbar .grp{border-left:1px solid #ddd;padding-left:6px}
+#toolbar .grp i{font-style:normal;color:#888;font-size:13px;margin-right:2px}
+#toolbar .sep{width:1px;height:22px;background:#ddd}
+#toolbar .info{margin-left:auto;color:#999;font-size:13px}
 </style>
 </head><body contenteditable="false">
 <h1>第二章　认知发展与教育 <span class="page">（P233–P268）</span></h1>
@@ -502,52 +508,229 @@ th,td{text-align:center}
 <li class="q">【2026上教资】有意注意是主动对一定事物发起的注意，无意注意是没有目的注意。周老师认为，学生的学习与有意注意有关，与无意注意无关。请对周老师的观点进行辨析。</li>
 </ul>
 
-<div id="hA" contenteditable="false" style="-webkit-user-select:none" onclick="openA()">✎ 打字（展开/收起）</div>
-<div id="hB" contenteditable="false" style="-webkit-user-select:none" onclick="openB()">🎨 格式（展开/收起）</div>
-<div id="pA" contenteditable="false">
-<button onclick="tgl()">⌨️ 打字开关</button>
-<button onclick="insTable()">▦ 加表格</button>
-<button onclick="insQ()">❓ 加牛刀小试</button>
-<button onclick="exp()">⬇ 导出</button>
-<span style="color:#999;font-size:12px">先点文中位置再插入</span>
+<div id="handle" contenteditable="false" style="display: none;">🎨 点这里展开格式栏</div>
+<div id="toolbar" contenteditable="false" style="display: block;">
+<div class="trow">
+<button data-cmd="edit">✏️ 打字（收起）</button>
+<span class="sep"></span>
+<button data-cmd="bold"><b>B 加粗</b></button>
+<button data-cmd="dot">• 圆点</button>
+<button data-cmd="table">▦ 加表格</button>
+<button data-cmd="q">❓ 牛刀小试</button>
+<span class="sep"></span>
+<button data-cmd="save">💾 保存</button>
+<button data-cmd="export">⬇ 导出</button>
 </div>
-<div id="pB" contenteditable="false" ontouchstart="saveSel()" onmousedown="saveSel()">
-<button onclick="fmtB()"><b>B 加粗</b></button>
-<i style="color:#888;font-size:12px">荧光</i>
-<button class="rb" onclick="fmt('rb')">红</button><button class="bb" onclick="fmt('bb')">蓝</button><button class="gb" onclick="fmt('gb')">绿</button><button class="yb" onclick="fmt('yb')">黄</button>
-<i style="color:#888;font-size:12px">划线</i>
-<button class="ru" onclick="fmt('ru')">红</button><button class="bu" onclick="fmt('bu')">蓝</button><button class="gu" onclick="fmt('gu')">绿</button>
-<i style="color:#888;font-size:12px">字色</i>
-<button style="color:#d63031" onclick="fmt('r')">红</button><button style="color:#2b6cb0" onclick="fmt('b')">蓝</button><button style="color:#1e8f3c" onclick="fmt('g')">绿</button><button style="color:#222;border:1px solid #999" onclick="fmt('k')">黑</button>
-<span style="color:#999;font-size:12px">双击选词再点格式（不弹键盘），再点=去除</span>
+<div class="trow">
+<span class="grp"><i>荧光</i><button data-c="rb" style="background:#ffd9d9">红</button><button data-c="bb" style="background:#a6ccf8">蓝</button><button data-c="gb" style="background:#c9f2c9">绿</button></span>
+<span class="grp"><i>划线</i><button data-c="ru" class="ru">红</button><button data-c="bu">蓝</button><button data-c="gu" style="color:#1e8f3c">绿</button></span>
+<span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button><button data-c="k" style="color:#222;border:1px solid #999">黑</button></span>
+<span class="info" id="tip">双击选词→点格式键（有格式的再点=去除）</span>
+</div>
 </div>
 <script>
-var savedRange=null;
-function saveSel(){try{var s=window.getSelection();if(s.rangeCount&&!s.isCollapsed)savedRange=s.getRangeAt(0).cloneRange();}catch(e){}}
-function getRange(){var s=window.getSelection();if(s.rangeCount&&!s.isCollapsed)return s.getRangeAt(0);if(savedRange)return savedRange;return null;}
-function unwrap(host){var p=host.parentNode;while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);}
-function openA(){var y=window.scrollY;var pa=document.getElementById('pA'),pb=document.getElementById('pB'),hb=document.getElementById('hB');var will=(pa.style.display!=='block');pb.style.display='none';pa.style.display=will?'block':'none';hb.style.top=will?(32+pa.offsetHeight+2)+'px':'32px';window.scrollTo(0,y);}
-function openB(){var y=window.scrollY;document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();var pa=document.getElementById('pA'),pb=document.getElementById('pB'),hb=document.getElementById('hB');var will=(pb.style.display!=='block');pa.style.display='none';hb.style.top='32px';pb.style.display=will?'block':'none';window.scrollTo(0,y);}
-function tgl(){var b=document.body;var on=b.getAttribute('contenteditable')==='true';b.setAttribute('contenteditable',on?'false':'true');}
-function unwrapInRange(range,sel){var root=range.commonAncestorContainer;root=root.nodeType===3?root.parentNode:root;var un=0;
- if(root.nodeType===1){
-  if(root.matches&&root.matches(sel)){unwrap(root);un++;}
+window.__errs=[];window.onerror=function(m,s,l){window.__errs.push(m+'@'+l);};
+var lastRange=null;
+function __boot(){
+function tip(t){var el=document.getElementById('tip');if(!el)return;el.textContent=t;
+  setTimeout(function(){el.textContent='双击选词→点格式键（有格式的再点=去除）';},1800);}
+function noteChildren(){return Array.prototype.filter.call(document.body.childNodes,function(n){
+  return !(n.nodeType===1&&(n.id==='toolbar'||n.id==='handle'));});}
+function save(){try{
+  var c=document.createElement('div');
+  noteChildren().forEach(function(n){c.appendChild(n.cloneNode(true));});
+  localStorage.setItem('psy_ch2',c.innerHTML);}catch(e){}}
+function matchesEl(el,sel){var m=el.matches||el.webkitMatchesSelector||el.msMatchesSelector;return m&&m.call(el,sel);}
+function getSel(){var sel=window.getSelection();if(!sel.rangeCount)return null;
+  var r=sel.getRangeAt(0);if(r.collapsed)return null;
+  if(!document.body.contains(r.commonAncestorContainer))return null;return r;}
+function keepSel(p,idx,cnt){var r2=document.createRange();r2.setStart(p,idx);r2.setEnd(p,idx+cnt);
+  var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r2);}
+function done(t,selNode){if(selNode){var s2=window.getSelection();var r2=document.createRange();
+  r2.selectNodeContents(selNode);s2.removeAllRanges();s2.addRange(r2);}
+  save();tip(t);}
+function removeClsEverywhere(range,cls){
+  var root=range.commonAncestorContainer;
+  root=root.nodeType===3?root.parentNode:root;
   if(root.querySelectorAll){
-   var arr=root.querySelectorAll(sel);
-   for(var i=0;i<arr.length;i++){var s=arr[i];
-    try{
-     var cs=range.compareBoundaryPoints(Range.START_TO_START,s);
-     var ce=range.compareBoundaryPoints(Range.END_TO_END,s);
-     if(cs<=0&&ce>=0){unwrap(s);un++;}
-    }catch(e){}
-   }
+    var els=[];
+    if(matchesEl(root,'.'+cls))els.push(root);
+    var all=root.querySelectorAll('.'+cls);
+    for(var i=0;i<all.length;i++)els.push(all[i]);
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(range.intersectsNode&&range.intersectsNode(el)){
+        while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);
+        el.parentNode.removeChild(el);
+      }
+    }
+    return;
   }
- }
- return un;}
-function fmtB(){var y=window.scrollY;var range=getRange();if(!range){alert('先选中文字（长按或双击均可）');return;}if(unwrapInRange(range,'b')>0){savedRange=null;window.getSelection().removeAllRanges();document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);return;}var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;try{var s=document.createElement('b');range.surroundContents(s);}catch(e){var frag=range.extractContents();var s=document.createElement('b');s.appendChild(frag);range.insertNode(s);}savedRange=null;window.getSelection().removeAllRanges();document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);}
-function fmt(cls){var y=window.scrollY;var range=getRange();if(!range){alert('先选中文字（长按或双击均可）');return;}var dot='span.'+cls.split(' ').join('.');if(unwrapInRange(range,dot)>0){savedRange=null;window.getSelection().removeAllRanges();document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);return;}var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;try{var s=document.createElement('span');s.className=cls;range.surroundContents(s);}catch(e){var frag=range.extractContents();var s=document.createElement('span');s.className=cls;s.appendChild(frag);range.insertNode(s);}savedRange=null;window.getSelection().removeAllRanges();document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);}
+  try{
+    var frag=range.extractContents();
+    var div=document.createElement('div');div.appendChild(frag);
+    var es=div.querySelectorAll('.'+cls);
+    for(var i=0;i<es.length;i++){var el=es[i];while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.parentNode.removeChild(el);}
+    var nodes=[];while(div.firstChild)nodes.push(div.firstChild);
+    var marker=document.createElement('span');marker.setAttribute('data-m','1');
+    range.insertNode(marker);
+    nodes.forEach(function(n){marker.parentNode.insertBefore(n,marker);});
+    marker.parentNode.removeChild(marker);
+  }catch(e){tip('这段结构复杂，请分小范围选择');}
+}
+function toggleWrap(cls,group){
+  var range=getSel();if(!range){tip('先选中文字（双击选词最快）');return;}
+  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
+  var host=null;
+  while(node&&node!==document.body){if(node.nodeType===1&&node.classList.contains(cls)){host=node;break;}node=node.parentNode;}
+  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
+    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
+    keepSel(p,idx,cnt);save();tip('已去除');return;}
+  if(group){for(var gi=0;gi<group.length;gi++){if(group[gi]!==cls)removeClsEverywhere(range,group[gi]);}}
+  try{
+    var span=document.createElement('span');span.className=cls;
+    range.surroundContents(span);
+    done('已应用',span);return;
+  }catch(e0){}
+  try{
+    var fragTest=range.cloneContents();
+    if(fragTest.querySelector&&fragTest.querySelector('.'+cls)){removeClsEverywhere(range,cls);done('已去除');return;}
+    var frag=range.extractContents();
+    var sp2=document.createElement('span');sp2.className=cls;sp2.appendChild(frag);
+    range.insertNode(sp2);
+    done('已应用',sp2);
+  }catch(e2){tip('跨表格/复杂结构，请小范围选择');}
+}
+function makeBlack(){
+  var range=getSel();if(!range){tip('先选中文字');return;}
+  ['r','b','g'].forEach(function(c){removeClsEverywhere(range,c);});
+  window.getSelection().removeAllRanges();save();tip('已归黑');
+}
+function toggleBold(){
+  var range=getSel();if(!range){tip('先选中文字');return;}
+  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
+  var host=null;
+  while(node&&node!==document.body){
+    if(node.nodeType===1&&/^(B|STRONG)$/.test(node.tagName)){host=node;break;}node=node.parentNode;}
+  if(host){var p=host.parentNode,idx=Array.prototype.indexOf.call(p.childNodes,host),cnt=host.childNodes.length;
+    while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);
+    keepSel(p,idx,cnt);save();tip('已取消加粗');return;}
+  var frag=range.extractContents();
+  var b=document.createElement('b');b.appendChild(frag);
+  range.insertNode(b);
+  done('已加粗',b);
+}
+function toggleDot(){
+  var range=getSel();if(!range){tip('先选中文字');return;}
+  var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
+  var li=null;
+  while(node&&node!==document.body){if(node.tagName==='LI'){li=node;break;}node=node.parentNode;}
+  if(li){
+    var ul=li.parentNode;
+    var frag=document.createDocumentFragment();
+    while(li.firstChild)frag.appendChild(li.firstChild);
+    frag.appendChild(document.createElement('br'));
+    ul.insertBefore(frag,li);
+    ul.removeChild(li);
+    if(ul.tagName==='UL'&&!ul.querySelector('li')&&ul.parentNode)ul.parentNode.removeChild(ul);
+    save();tip('已取消圆点');return;
+  }
+  try{
+    var li2=document.createElement('li');
+    range.surroundContents(li2);
+    var ul2=document.createElement('ul');
+    li2.parentNode.insertBefore(ul2,li2);
+    ul2.appendChild(li2);
+    done('已加圆点',li2);
+  }catch(e){tip('请选中同一行内的文字');}
+}
+function openBar(){
+  document.body.contentEditable='false';
+  document.getElementById('toolbar').style.display='block';
+  document.getElementById('handle').style.display='none';
+  document.activeElement&&document.activeElement.blur();
+  window.getSelection().removeAllRanges();
+}
+function closeBar(){
+  document.getElementById('toolbar').style.display='none';
+  document.getElementById('handle').style.display='block';
+}
+function focusEdit(){
+  closeBar();
+  document.body.contentEditable='true';
+  document.body.focus();
+  var sel=window.getSelection();
+  if(lastRange&&document.body.contains(lastRange.startContainer)){
+    sel.removeAllRanges();sel.addRange(lastRange);tip('光标已回到上次位置，直接打字');return;}
+  var r=document.createRange();
+  var y=window.scrollY+Math.min(window.innerHeight*0.4,300);
+  var el=document.elementFromPoint(window.innerWidth/2,y);
+  if(el&&el!==document.body){el=el.closest('p,li,td,h1,h2,h3,div')||el;}
+  if(el&&el!==document.body&&document.body.contains(el)){
+    r.setStart(el,0);r.collapse(true);sel.removeAllRanges();sel.addRange(r);
+    tip('光标已定位在当前位置，直接打字');}
+  else{tip('已就绪，点一下正文放置光标');}
+}
+document.addEventListener('selectionchange',function(){
+  var sel=window.getSelection();
+  if(sel.rangeCount&&!sel.getRangeAt(0).collapsed)lastRange=sel.getRangeAt(0).cloneRange();
+});
+function exportHTML(){
+  var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='心理学第二章_笔记.html';a.click();URL.revokeObjectURL(a.href);tip('已导出');
+}
+function handleBtn(b){
+  if(b.dataset.c==='k'){makeBlack();return;}
+  if(b.dataset.c){var g=null;if(b.dataset.c==='rb'||b.dataset.c==='bb'||b.dataset.c==='gb'||b.dataset.c==='yb')g=['rb','bb','gb','yb'];else if(b.dataset.c==='ru'||b.dataset.c==='bu'||b.dataset.c==='gu')g=['ru','bu','gu'];else if(b.dataset.c==='r'||b.dataset.c==='b'||b.dataset.c==='g')g=['r','b','g'];toggleWrap(b.dataset.c,g);}
+  else if(b.dataset.cmd==='bold')toggleBold();
+  else if(b.dataset.cmd==='dot')toggleDot();
+  else if(b.dataset.cmd==='edit')focusEdit();
+  else if(b.dataset.cmd==='save'){save();tip('已保存');}
+  else if(b.dataset.cmd==='export')exportHTML();
+  else if(b.dataset.cmd==='table')insTable();
+  else if(b.dataset.cmd==='q')insQ();
+}
+document.addEventListener('mousedown',function(e){
+  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
+});
+document.addEventListener('touchstart',function(e){
+  if(e.target.closest&&e.target.closest('#toolbar'))e.preventDefault();
+},{passive:false});
+document.addEventListener('touchend',function(e){
+  if(e.target.closest&&e.target.closest('#handle')){e.preventDefault();openBar();return;}
+  var b=e.target.closest('button');
+  if(b&&b.closest('#toolbar')){e.preventDefault();handleBtn(b);}
+},{passive:false});
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#handle')){openBar();return;}
+  var b=e.target.closest('button');if(!b)return;
+  if(b.closest('#toolbar'))return;
+  handleBtn(b);
+});
+document.getElementById('handle').style.display='none';
+document.body.contentEditable='false';
+function stickBar(){
+  var y=window.scrollY||document.documentElement.scrollTop||0;
+  var t=document.getElementById('toolbar'),hd=document.getElementById('handle');
+  if(!t)return;
+  var top=t.getBoundingClientRect().top;
+  if(top<-10&&y>0){
+    t.style.transform='translate3d(0,'+y+'px,0)';
+    if(hd)hd.style.transform='translate3d(0,'+y+'px,0)';
+  }else{
+    t.style.transform='';
+    if(hd)hd.style.transform='';
+  }
+}
+document.addEventListener('scroll',stickBar,{passive:true});
+window.addEventListener('resize',stickBar);
+stickBar();
+}
+if(document.readyState!=='loading')__boot();
+else document.addEventListener('DOMContentLoaded',__boot);
+
 function insTable(){document.body.setAttribute('contenteditable','true');var r=prompt('表格行数(不含表头)','2');if(r===null)return;var c=prompt('表格列数','3');if(c===null)return;r=Math.min(Math.max(parseInt(r)||2,1),15);c=Math.min(Math.max(parseInt(c)||3,1),6);var ht='<table><tr>';for(var i=0;i<c;i++){ht+='<th>\u3000</th>';}ht+='</tr>';for(var j=0;j<r;j++){ht+='<tr>';for(var i=0;i<c;i++){ht+='<td></td>';}ht+='</tr>';}ht+='</table><p><br></p>';document.execCommand('insertHTML',false,ht);}
 function insQ(){document.body.setAttribute('contenteditable','true');var ht='<ul><li class="q">【牛刀小试】<br>1. \u3000（<b class="ans">\u3000</b>）<br>A. <br>B. <br>C. <br>D. </li></ul><p><br></p>';document.execCommand('insertHTML',false,ht);}
-function exp(){var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='心理学第二章笔记.html';document.body.appendChild(a);a.click();a.remove();}
 </script>
 </body></html></html>
