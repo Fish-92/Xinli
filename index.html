@@ -41,7 +41,7 @@ th,td{text-align:center}
 #pB{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:2px solid #2b6cb0;padding:8px;z-index:9998;font-size:15px;-webkit-transform:translate3d(0,0,0)}
 #pA button,#pB button{border:1px solid #bbb;background:#f7f7f7;border-radius:5px;padding:8px 14px;font-size:15px;margin-right:8px}
 </style>
-</head><body>
+</head><body contenteditable="false">
 <h1>第二章　认知发展与教育 <span class="page">（P233–P268）</span></h1>
 
 <details><summary>🗺️ 章节思维导图</summary>
@@ -502,8 +502,8 @@ th,td{text-align:center}
 <li class="q">【2026上教资】有意注意是主动对一定事物发起的注意，无意注意是没有目的注意。周老师认为，学生的学习与有意注意有关，与无意注意无关。请对周老师的观点进行辨析。</li>
 </ul>
 
-<div id="hA" contenteditable="false" onclick="openA()">✎ 打字（展开/收起）</div>
-<div id="hB" contenteditable="false" onclick="openB()">🎨 格式（展开/收起）</div>
+<div id="hA" contenteditable="false" style="-webkit-user-select:none" onclick="openA()">✎ 打字（展开/收起）</div>
+<div id="hB" contenteditable="false" style="-webkit-user-select:none" onclick="openB()">🎨 格式（展开/收起）</div>
 <div id="pA" contenteditable="false">
 <button onclick="tgl()">⌨️ 打字开关</button>
 <button onclick="insTable()">▦ 加表格</button>
@@ -524,10 +524,10 @@ th,td{text-align:center}
 <script>
 function unwrap(host){var p=host.parentNode;while(host.firstChild)p.insertBefore(host.firstChild,host);p.removeChild(host);}
 function openA(){var y=window.scrollY;var pa=document.getElementById('pA'),pb=document.getElementById('pB'),hb=document.getElementById('hB');var will=(pa.style.display!=='block');pb.style.display='none';pa.style.display=will?'block':'none';hb.style.top=will?(32+pa.offsetHeight+2)+'px':'32px';window.scrollTo(0,y);}
-function openB(){var y=window.scrollY;var pa=document.getElementById('pA'),pb=document.getElementById('pB'),hb=document.getElementById('hB');var will=(pb.style.display!=='block');pa.style.display='none';hb.style.top='32px';pb.style.display=will?'block':'none';window.scrollTo(0,y);}
+function openB(){var y=window.scrollY;document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();var pa=document.getElementById('pA'),pb=document.getElementById('pB'),hb=document.getElementById('hB');var will=(pb.style.display!=='block');pa.style.display='none';hb.style.top='32px';pb.style.display=will?'block':'none';window.scrollTo(0,y);}
 function tgl(){var b=document.body;var on=b.getAttribute('contenteditable')==='true';b.setAttribute('contenteditable',on?'false':'true');}
-function fmtB(){var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){alert('先双击选中文字');return;}var y=window.scrollY;var range=sel.getRangeAt(0);var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;var host=el.closest?el.closest('b'):null;if(host){unwrap(host);}else{try{var s=document.createElement('b');range.surroundContents(s);}catch(e){var frag=range.extractContents();var s=document.createElement('b');s.appendChild(frag);range.insertNode(s);}}sel.removeAllRanges();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);}
-function fmt(cls){var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){alert('先双击选中文字');return;}var y=window.scrollY;var range=sel.getRangeAt(0);var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;var dot=cls.split(' ').join('.');var host=el.closest?el.closest('span.'+dot):null;if(host){unwrap(host);}else{try{var s=document.createElement('span');s.className=cls;range.surroundContents(s);}catch(e){var frag=range.extractContents();var s=document.createElement('span');s.className=cls;s.appendChild(frag);range.insertNode(s);}}sel.removeAllRanges();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);}
+function fmtB(){var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){alert('先双击选中文字');return;}var y=window.scrollY;var range=sel.getRangeAt(0);var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;var host=el.closest?el.closest('b'):null;if(host){unwrap(host);}else{try{var s=document.createElement('b');range.surroundContents(s);}catch(e){var frag=range.extractContents();var s=document.createElement('b');s.appendChild(frag);range.insertNode(s);}}sel.removeAllRanges();document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);}
+function fmt(cls){var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){alert('先双击选中文字');return;}var y=window.scrollY;var range=sel.getRangeAt(0);var n=range.commonAncestorContainer;var el=n.nodeType===3?n.parentNode:n;var dot=cls.split(' ').join('.');var host=el.closest?el.closest('span.'+dot):null;if(host){unwrap(host);}else{try{var s=document.createElement('span');s.className=cls;range.surroundContents(s);}catch(e){var frag=range.extractContents();var s=document.createElement('span');s.className=cls;s.appendChild(frag);range.insertNode(s);}}sel.removeAllRanges();document.body.setAttribute('contenteditable','false');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,y);}
 function insTable(){document.body.setAttribute('contenteditable','true');var r=prompt('表格行数(不含表头)','2');if(r===null)return;var c=prompt('表格列数','3');if(c===null)return;r=Math.min(Math.max(parseInt(r)||2,1),15);c=Math.min(Math.max(parseInt(c)||3,1),6);var ht='<table><tr>';for(var i=0;i<c;i++){ht+='<th>\u3000</th>';}ht+='</tr>';for(var j=0;j<r;j++){ht+='<tr>';for(var i=0;i<c;i++){ht+='<td></td>';}ht+='</tr>';}ht+='</table><p><br></p>';document.execCommand('insertHTML',false,ht);}
 function insQ(){document.body.setAttribute('contenteditable','true');var ht='<ul><li class="q">【牛刀小试】<br>1. \u3000（<b class="ans">\u3000</b>）<br>A. <br>B. <br>C. <br>D. </li></ul><p><br></p>';document.execCommand('insertHTML',false,ht);}
 function exp(){var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='心理学第二章笔记.html';document.body.appendChild(a);a.click();a.remove();}
