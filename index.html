@@ -510,16 +510,16 @@ body{padding-top:70px}
 <div id="hB" contenteditable="false" style="-webkit-user-select:none" onclick="switchBar('B')">🎨 格式（点我展开/收起）</div>
 <div id="toolbar" contenteditable="false" style="display: block;">
 <div class="trow" id="rowA" style="display: flex;">
-<button data-cmd="edit">✏️ 打字</button>
-<button data-cmd="bold"><b>B 加粗</b></button>
-<button data-cmd="dot">• 圆点</button>
+
 <span class="sep"></span>
+
 <button data-cmd="table">▦ 加表格</button><button data-cmd="q">❓ 牛刀小试</button>
 <span class="sep"></span>
 <button data-cmd="save">💾 保存</button>
 <button data-cmd="export">⬇ 导出</button>
 </div>
-<div class="trow" id="rowB" style="display: none;"><span class="grp"><i>荧光</i><button data-c="rb" style="background:#ffd9d9">红</button><button data-c="bb" style="background:#a6ccf8">蓝</button><button data-c="gb" style="background:#c9f2c9">绿</button><button data-c="yb" style="background:#fff3a3">黄</button></span>
+<div class="trow" id="rowB" style="display: none;"><button data-cmd="bold"><b>B 加粗</b></button><button data-cmd="dot">• 圆点</button>
+<span class="grp"><i>荧光</i><button data-c="rb" style="background:#ffd9d9">红</button><button data-c="bb" style="background:#a6ccf8">蓝</button><button data-c="gb" style="background:#c9f2c9">绿</button></span>
 <span class="grp"><i>划线</i><button data-c="ru" class="ru">红</button><button data-c="bu">蓝</button><button data-c="gu" style="color:#1e8f3c">绿</button></span>
 <span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button></span>
 <span class="info" id="tip">双击选词→点格式键（有格式的再点=去除）</span>
@@ -547,6 +547,10 @@ function getSel(){var sel=window.getSelection();if(!sel.rangeCount)return null;
   if(!r.startContainer.isConnected||!r.endContainer.isConnected)return null;
   if(!document.body.contains(r.commonAncestorContainer))return null;
   if(inFixedUI(r.commonAncestorContainer))return null;return r;}
+function safeClearSel(){blurActive();var s=window.getSelection();if(s)s.removeAllRanges();}
+function getSelFB(){var r=getSel();if(r)return r;
+  if(lastRange&&lastRange.startContainer.isConnected&&!lastRange.collapsed&&!inFixedUI(lastRange.commonAncestorContainer))return lastRange;
+  return null;}
 function keepSel(p,idx,cnt){var r2=document.createRange();r2.setStart(p,idx);r2.setEnd(p,idx+cnt);
   var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r2);}
 function done(t,selNode){if(selNode){var s2=window.getSelection();var r2=document.createRange();
@@ -581,8 +585,19 @@ function removeClsEverywhere(range,cls){
     marker.parentNode.removeChild(marker);
   }catch(e){tip('这段结构复杂，请分小范围选择');}
 }
+function unwrapAll(root,cls){
+  var els=[];
+  if(matchesEl(root,'.'+cls))els.push(root);
+  var all=root.querySelectorAll('.'+cls);
+  for(var i=0;i<all.length;i++)els.push(all[i]);
+  for(var i=0;i<els.length;i++){var el=els[i];
+    if(!el.parentNode)continue;
+    while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);
+    el.parentNode.removeChild(el);
+  }
+}
 function toggleWrap(cls,group,paint){
-  var range=getSel();if(!range){tip('先选中文字（双击选词最快）');return;}
+  var range=getSelFB();if(!range){tip('先选中文字（双击选词最快）');return;}
   keepScroll();
   try{
     var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
@@ -594,16 +609,21 @@ function toggleWrap(cls,group,paint){
     var ft=range.cloneContents();
     if(ft.querySelector&&ft.querySelector('.'+cls)){
       removeClsEverywhere(range,cls);
-      window.getSelection().removeAllRanges();blurActive();save();tip('已去除');restoreScroll();return;}
-    if(group){for(var gi=0;gi<group.length;gi++){if(group[gi]!==cls)removeClsEverywhere(range,group[gi]);}}
+      safeClearSel();save();tip('已去除');restoreScroll();return;}
     try{
       var span=document.createElement('span');span.className=cls;
       range.surroundContents(span);
+      if(group){for(var gi=0;gi<group.length;gi++){if(group[gi]!==cls)unwrapAll(span,group[gi]);}}
+      if(!span.hasChildNodes()){span.parentNode.removeChild(span);safeClearSel();save();tip('已去除');restoreScroll();return;}
       done('已应用',span);restoreScroll();return;
     }catch(e0){}
     try{
       var frag=range.extractContents();
-      var sp2=document.createElement('span');sp2.className=cls;sp2.appendChild(frag);
+      var tmp=document.createElement('div');tmp.appendChild(frag);
+      if(group){for(var g2=0;g2<group.length;g2++){if(group[g2]!==cls)unwrapAll(tmp,group[g2]);}}
+      var sp2=document.createElement('span');sp2.className=cls;
+      while(tmp.firstChild)sp2.appendChild(tmp.firstChild);
+      if(!sp2.hasChildNodes()){safeClearSel();save();tip('已去除');restoreScroll();return;}
       range.insertNode(sp2);
       done('已应用',sp2);
     }catch(e2){tip('跨表格/复杂结构，请小范围选择');}
@@ -611,7 +631,7 @@ function toggleWrap(cls,group,paint){
   restoreScroll();
 }
 function toggleBold(){
-  var range=getSel();if(!range){tip('先选中文字');return;}
+  var range=getSelFB();if(!range){tip('先选中文字');return;}
   keepScroll();
   try{
     var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
@@ -629,7 +649,7 @@ function toggleBold(){
   restoreScroll();
 }
 function toggleDot(){
- var range=getSel();if(!range){tip('先选中文字（双击选词最快）');return;}
+ var range=getSelFB();if(!range){tip('先选中文字（双击选词最快）');return;}
  keepScroll();
  try{
   var node=range.startContainer.nodeType===3?range.startContainer.parentNode:range.startContainer;
@@ -640,26 +660,49 @@ function toggleDot(){
     if(blk.classList.contains('q')){tip('牛刀小试题目不能去圆点');restoreScroll();return;}
     var ul=blk.parentNode,parent=ul.parentNode;
     if(!ul||!parent){tip('操作失败，请重新选择后再试');restoreScroll();return;}
-    var frag=document.createDocumentFragment();
-    while(blk.firstChild)frag.appendChild(blk.firstChild);
-    frag.appendChild(document.createElement('br'));
-    parent.insertBefore(frag,ul);
-    if(ul.children.length>1){ul.removeChild(blk);}else{parent.removeChild(ul);}
-    window.getSelection().removeAllRanges();blurActive();save();tip('已取消圆点');restoreScroll();return;
+    var items=Array.prototype.slice.call(ul.children);
+    var idx=items.indexOf(blk);
+    if(idx<0){tip('操作失败，请重新选择后再试');restoreScroll();return;}
+    if(idx>0){
+      var ul1=document.createElement('ul');
+      for(var i=0;i<idx;i++)ul1.appendChild(items[i]);
+      parent.insertBefore(ul1,ul);
+    }
+    var p1=document.createElement('p');
+    while(blk.firstChild)p1.appendChild(blk.firstChild);
+    if(!p1.hasChildNodes())p1.appendChild(document.createElement('br'));
+    parent.insertBefore(p1,ul);
+    if(idx<items.length-1){
+      var ul2=document.createElement('ul');
+      for(var i=idx+1;i<items.length;i++)ul2.appendChild(items[i]);
+      parent.insertBefore(ul2,ul);
+    }
+    parent.removeChild(ul);
+    safeClearSel();save();tip('已取消圆点');restoreScroll();return;
   }
   var n=blk.firstChild;var guard=0;
   while(n&&n.nodeType===1&&guard<8){n=n.firstChild;guard++;}
   if(n&&n.nodeType===3){
-    var v=n.nodeValue;var m=v.match(/^\s*\u2022/);
-    if(m){n.nodeValue=v.slice(0,m.index)+v.slice(m.index+1).replace(/^[ \u3000]+/,'');
-      window.getSelection().removeAllRanges();blurActive();save();tip('已取消圆点');restoreScroll();return;}
+    var v=n.nodeValue;var m=v.match(/^\s*[\u2022\u25CF\u25CB][ \u3000]*/);
+    if(m){n.nodeValue=v.slice(0,m.index)+v.slice(m.index+m[0].length);
+      safeClearSel();save();tip('已取消圆点');restoreScroll();return;}
+  }
+  var prev=blk.previousElementSibling;
+  if(prev&&prev.tagName==='UL'){
+    var liM=document.createElement('li');
+    while(blk.firstChild)liM.appendChild(blk.firstChild);
+    prev.appendChild(liM);
+    blk.parentNode.removeChild(blk);
+    var nxt=prev.nextElementSibling;
+    if(nxt&&nxt.tagName==='UL'){while(nxt.firstChild)prev.appendChild(nxt.firstChild);nxt.parentNode.removeChild(nxt);}
+    safeClearSel();save();tip('已加圆点');restoreScroll();return;
   }
   var ul2=document.createElement('ul');
   var li2=document.createElement('li');
   while(blk.firstChild)li2.appendChild(blk.firstChild);
   ul2.appendChild(li2);
   blk.parentNode.replaceChild(ul2,blk);
-  window.getSelection().removeAllRanges();blurActive();save();tip('已加圆点');restoreScroll();return;
+  safeClearSel();save();tip('已加圆点');restoreScroll();return;
  }catch(e){tip('操作失败，请重新选择后再试');restoreScroll();}
 }
 function closeBar(){var tb=document.getElementById('toolbar');if(tb)tb.style.display='none';}
