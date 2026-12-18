@@ -627,15 +627,9 @@ function toggleWrap(cls,group,paint){
       removeClsEverywhere(range,cls);
       safeClearSel();save();tip('已去除');restoreScroll();return;}
     try{
-      var span=document.createElement('span');span.className=cls;
-      range.surroundContents(span);
-      if(group){for(var gi=0;gi<group.length;gi++){if(group[gi]!==cls)unwrapAll(span,group[gi]);}}
-      if(!span.hasChildNodes()){span.parentNode.removeChild(span);safeClearSel();save();tip('已去除');restoreScroll();return;}
-      var fin=(group?absorbOuter(span,cls,group):span);done('已应用',fin);restoreScroll();return;
-    }catch(e0){}
-    try{
       var frag=range.extractContents();
       var tmp=document.createElement('div');tmp.appendChild(frag);
+      unwrapAll(tmp,cls);
       if(group){for(var g2=0;g2<group.length;g2++){if(group[g2]!==cls)unwrapAll(tmp,group[g2]);}}
       var sp2=document.createElement('span');sp2.className=cls;
       while(tmp.firstChild)sp2.appendChild(tmp.firstChild);
@@ -678,8 +672,8 @@ function toggleDot(){
   while(n&&n.nodeType===1&&guard<8){n=n.firstChild;guard++;}
   if(n&&n.nodeType===3){
     var v=n.nodeValue;
-    var mm=v.match(/^[\u25CB\u2022\u25CF][ \u3000]*/);
-    if(mm){n.nodeValue='\u3000'+v.slice(mm[0].length);blurActive();caretTo(blk);save();tip('已取消圆点');restoreScroll();return;}
+    var mm=v.match(/^[\u25E6\u25CB\u2022\u25CF][ \u3000]*/);
+    if(mm){n.nodeValue=v.slice(mm[0].length);blurActive();caretTo(blk);save();tip('已取消圆点');restoreScroll();return;}
   }
   if(blk.tagName==='LI'){
     var ul=blk.parentNode,parent=ul.parentNode;
@@ -703,8 +697,8 @@ function toggleDot(){
       while(blk.firstChild)liM.appendChild(blk.firstChild);
       var n2=liM.firstChild;var g2=0;
       while(n2&&n2.nodeType===1&&g2<8){n2=n2.firstChild;g2++;}
-      if(n2&&n2.nodeType===3){n2.nodeValue='\u25CB'+n2.nodeValue;}
-      else{liM.insertBefore(document.createTextNode('\u25CB'),liM.firstChild);}
+      if(n2&&n2.nodeType===3){n2.nodeValue='\u25E6'+n2.nodeValue;}
+      else{liM.insertBefore(document.createTextNode('\u25E6'),liM.firstChild);}
       prev.appendChild(liM);
       blk.parentNode.removeChild(blk);
       var nxt=prev.nextElementSibling;
@@ -712,8 +706,8 @@ function toggleDot(){
       blurActive();caretTo(liM);save();tip('已加圆点');restoreScroll();return;
     }
   }
-  if(n&&n.nodeType===3){n.nodeValue='\u25CB'+n.nodeValue;}
-  else{blk.insertBefore(document.createTextNode('\u25CB'),blk.firstChild);}
+  if(n&&n.nodeType===3){n.nodeValue='\u25E6'+n.nodeValue;}
+  else{blk.insertBefore(document.createTextNode('\u25E6'),blk.firstChild);}
   blurActive();caretTo(blk);save();tip('已加圆点');restoreScroll();return;
  }catch(e){tip('操作失败，请重新选择后再试');restoreScroll();}
 }
