@@ -520,7 +520,7 @@ body{padding-top:70px}
 <div class="trow" id="rowB" style="display: none;"><button data-cmd="bold"><b>B 加粗</b></button><button data-cmd="dot">• 圆点</button>
 <span class="grp"><i>荧光</i><button data-c="rb" style="background:#ffd9d9">红</button><button data-c="bb" style="background:#a6ccf8">蓝</button><button data-c="gb" style="background:#c9f2c9">绿</button></span>
 <span class="grp"><i>划线</i><button data-c="ru" class="ru">红</button><button data-c="bu">蓝</button><button data-c="gu" style="color:#1e8f3c">绿</button></span>
-<span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button></span>
+<span class="grp"><i>字色</i><button data-c="r" style="color:#d63031">红</button><button data-c="b" style="color:#2b6cb0">蓝</button><button data-c="g" style="color:#1e8f3c">绿</button><button data-c="k" style="color:#222;border:1px solid #999">黑</button></span>
 <span class="info" id="tip">双击选词→点格式键（有格式的再点=去除）</span>
 </div>
 </div>
@@ -596,6 +596,22 @@ function unwrapAll(root,cls){
     el.parentNode.removeChild(el);
   }
 }
+function absorbOuter(span,cls,group){
+  var p=span.parentNode;
+  while(p&&p!==document.body){
+    var hit=null;
+    if(p.nodeType===1&&p.classList){
+      for(var i=0;i<group.length;i++){var c=group[i];if(c!==cls&&p.classList.contains(c)){hit=c;break;}}
+    }
+    if(hit){
+      var only=true;
+      for(var j=0;j<p.childNodes.length;j++){var ch=p.childNodes[j];if(ch===span)continue;if(ch.nodeType===3&&!ch.nodeValue.trim())continue;only=false;break;}
+      if(only){p.className=cls;while(span.firstChild)p.insertBefore(span.firstChild,span);p.removeChild(span);return p;}
+    }
+    p=p.parentNode;
+  }
+  return span;
+}
 function toggleWrap(cls,group,paint){
   var range=getSelFB();if(!range){tip('先选中文字（双击选词最快）');return;}
   keepScroll();
@@ -615,7 +631,7 @@ function toggleWrap(cls,group,paint){
       range.surroundContents(span);
       if(group){for(var gi=0;gi<group.length;gi++){if(group[gi]!==cls)unwrapAll(span,group[gi]);}}
       if(!span.hasChildNodes()){span.parentNode.removeChild(span);safeClearSel();save();tip('已去除');restoreScroll();return;}
-      done('已应用',span);restoreScroll();return;
+      var fin=(group?absorbOuter(span,cls,group):span);done('已应用',fin);restoreScroll();return;
     }catch(e0){}
     try{
       var frag=range.extractContents();
@@ -625,7 +641,7 @@ function toggleWrap(cls,group,paint){
       while(tmp.firstChild)sp2.appendChild(tmp.firstChild);
       if(!sp2.hasChildNodes()){safeClearSel();save();tip('已去除');restoreScroll();return;}
       range.insertNode(sp2);
-      done('已应用',sp2);
+      var fin2=(group?absorbOuter(sp2,cls,group):sp2);done('已应用',fin2);
     }catch(e2){tip('跨表格/复杂结构，请小范围选择');}
   }catch(e){tip('操作失败，请重新选择后再试');}
   restoreScroll();
@@ -657,53 +673,48 @@ function toggleDot(){
   var blk=node;
   while(blk&&blk!==document.body){var t=blk.tagName;if(t==='LI'||t==='P')break;blk=blk.parentNode;}
   if(!blk||blk===document.body||!blk.isConnected){tip('请选中正文里的文字');restoreScroll();return;}
-  if(blk.tagName==='LI'){
-    if(blk.classList.contains('q')){tip('牛刀小试题目不能去圆点');restoreScroll();return;}
-    var ul=blk.parentNode,parent=ul.parentNode;
-    if(!ul||!parent){tip('操作失败，请重新选择后再试');restoreScroll();return;}
-    var items=Array.prototype.slice.call(ul.children);
-    var idx=items.indexOf(blk);
-    if(idx<0){tip('操作失败，请重新选择后再试');restoreScroll();return;}
-    if(idx>0){
-      var ul1=document.createElement('ul');
-      for(var i=0;i<idx;i++)ul1.appendChild(items[i]);
-      parent.insertBefore(ul1,ul);
-    }
-    var p1=document.createElement('p');
-    while(blk.firstChild)p1.appendChild(blk.firstChild);
-    if(!p1.hasChildNodes())p1.appendChild(document.createElement('br'));
-    parent.insertBefore(p1,ul);
-    if(idx<items.length-1){
-      var ul2=document.createElement('ul');
-      for(var i=idx+1;i<items.length;i++)ul2.appendChild(items[i]);
-      parent.insertBefore(ul2,ul);
-    }
-    parent.removeChild(ul);
-    blurActive();caretTo(p1);save();tip('已取消圆点');restoreScroll();return;
-  }
+  if(blk.tagName==='LI'&&blk.classList.contains('q')){tip('牛刀小试题目不能去圆点');restoreScroll();return;}
   var n=blk.firstChild;var guard=0;
   while(n&&n.nodeType===1&&guard<8){n=n.firstChild;guard++;}
   if(n&&n.nodeType===3){
-    var v=n.nodeValue;var m=v.match(/^\s*[\u2022\u25CF\u25CB][ \u3000]*/);
-    if(m){n.nodeValue=v.slice(0,m.index)+v.slice(m.index+m[0].length);
-      blurActive();caretTo(blk);save();tip('已取消圆点');restoreScroll();return;}
+    var v=n.nodeValue;
+    var mm=v.match(/^[\u25CB\u2022\u25CF][ \u3000]*/);
+    if(mm){n.nodeValue='\u3000'+v.slice(mm[0].length);blurActive();caretTo(blk);save();tip('已取消圆点');restoreScroll();return;}
   }
-  var prev=blk.previousElementSibling;
-  if(prev&&prev.tagName==='UL'){
-    var liM=document.createElement('li');
-    while(blk.firstChild)liM.appendChild(blk.firstChild);
-    prev.appendChild(liM);
-    blk.parentNode.removeChild(blk);
-    var nxt=prev.nextElementSibling;
-    if(nxt&&nxt.tagName==='UL'){while(nxt.firstChild)prev.appendChild(nxt.firstChild);nxt.parentNode.removeChild(nxt);}
-    blurActive();caretTo(prev);save();tip('已加圆点');restoreScroll();return;
+  if(blk.tagName==='LI'){
+    var ul=blk.parentNode,parent=ul.parentNode;
+    var items=Array.prototype.slice.call(ul.children);
+    var idx=items.indexOf(blk);
+    if(idx<0){tip('操作失败，请重新选择后再试');restoreScroll();return;}
+    if(idx>0){var ul1=document.createElement('ul');for(var i=0;i<idx;i++)ul1.appendChild(items[i]);parent.insertBefore(ul1,ul);}
+    var p1=document.createElement('p');
+    p1.setAttribute('style','padding-left:22px;margin:3px 0');
+    while(blk.firstChild)p1.appendChild(blk.firstChild);
+    if(!p1.hasChildNodes())p1.appendChild(document.createElement('br'));
+    parent.insertBefore(p1,ul);
+    if(idx<items.length-1){var ul2=document.createElement('ul');for(var i=idx+1;i<items.length;i++)ul2.appendChild(items[i]);parent.insertBefore(ul2,ul);}
+    parent.removeChild(ul);
+    blurActive();caretTo(p1);save();tip('已取消圆点');restoreScroll();return;
   }
-  var ul2=document.createElement('ul');
-  var li2=document.createElement('li');
-  while(blk.firstChild)li2.appendChild(blk.firstChild);
-  ul2.appendChild(li2);
-  blk.parentNode.replaceChild(ul2,blk);
-  blurActive();caretTo(li2);save();tip('已加圆点');restoreScroll();return;
+  if(blk.tagName==='P'&&blk.style&&blk.style.paddingLeft){
+    var prev=blk.previousElementSibling;
+    if(prev&&prev.tagName==='UL'){
+      var liM=document.createElement('li');
+      while(blk.firstChild)liM.appendChild(blk.firstChild);
+      var n2=liM.firstChild;var g2=0;
+      while(n2&&n2.nodeType===1&&g2<8){n2=n2.firstChild;g2++;}
+      if(n2&&n2.nodeType===3){n2.nodeValue='\u25CB'+n2.nodeValue;}
+      else{liM.insertBefore(document.createTextNode('\u25CB'),liM.firstChild);}
+      prev.appendChild(liM);
+      blk.parentNode.removeChild(blk);
+      var nxt=prev.nextElementSibling;
+      if(nxt&&nxt.tagName==='UL'){while(nxt.firstChild)prev.appendChild(nxt.firstChild);nxt.parentNode.removeChild(nxt);}
+      blurActive();caretTo(liM);save();tip('已加圆点');restoreScroll();return;
+    }
+  }
+  if(n&&n.nodeType===3){n.nodeValue='\u25CB'+n.nodeValue;}
+  else{blk.insertBefore(document.createTextNode('\u25CB'),blk.firstChild);}
+  blurActive();caretTo(blk);save();tip('已加圆点');restoreScroll();return;
  }catch(e){tip('操作失败，请重新选择后再试');restoreScroll();}
 }
 function closeBar(){var tb=document.getElementById('toolbar');if(tb)tb.style.display='none';}
@@ -730,7 +741,7 @@ function exportHTML(){
   a.download='心理学第二章_笔记.html';a.click();URL.revokeObjectURL(a.href);tip('已导出');
 }
 function handleBtn(b){
-  if(b.dataset.c){var g=null;if(b.dataset.c==='rb'||b.dataset.c==='bb'||b.dataset.c==='gb'||b.dataset.c==='yb')g=['rb','bb','gb','yb'];else if(b.dataset.c==='ru'||b.dataset.c==='bu'||b.dataset.c==='gu')g=['ru','bu','gu'];else if(b.dataset.c==='r'||b.dataset.c==='b'||b.dataset.c==='g')g=['r','b','g'];toggleWrap(b.dataset.c,g,(b.dataset.c==='r'||b.dataset.c==='b'||b.dataset.c==='g'));}
+  if(b.dataset.c){var g=null;if(b.dataset.c==='rb'||b.dataset.c==='bb'||b.dataset.c==='gb'||b.dataset.c==='yb')g=['rb','bb','gb','yb'];else if(b.dataset.c==='ru'||b.dataset.c==='bu'||b.dataset.c==='gu')g=['ru','bu','gu'];else if(b.dataset.c==='r'||b.dataset.c==='b'||b.dataset.c==='g'||b.dataset.c==='k')g=['r','b','g','k'];toggleWrap(b.dataset.c,g,(b.dataset.c==='r'||b.dataset.c==='b'||b.dataset.c==='g'||b.dataset.c==='k'));}
   else if(b.dataset.cmd==='bold')toggleBold();
   else if(b.dataset.cmd==='dot')toggleDot();
   else if(b.dataset.cmd==='edit')focusEdit();
