@@ -291,7 +291,7 @@ function noteChildren(){return Array.prototype.filter.call(document.body.childNo
 function save(){try{
   var c=document.createElement('div');
   noteChildren().forEach(function(n){c.appendChild(n.cloneNode(true));});
-  localStorage.setItem('psy_ch3',c.innerHTML);}catch(e){}}
+  localStorage.setItem('psy_ch3_hlqt',c.innerHTML);}catch(e){}}
 function matchesEl(el,sel){var m=el.matches||el.webkitMatchesSelector||el.msMatchesSelector;return m&&m.call(el,sel);}
 function inFixedUI(n){while(n&&n.nodeType===1){if(n.id==='toolbar'||n.id==='hA'||n.id==='hB')return true;n=n.parentNode;}return false;}
 function getSel(){var sel=window.getSelection();if(!sel.rangeCount)return null;
@@ -493,11 +493,11 @@ function exportHTML(){
 
 function backupData(){
  try{
-  var html=localStorage.getItem('psy_ch3')||'';
+  var html=localStorage.getItem('psy_ch3_hlqt')||'';
   if(!html){tip('还没有可备份的内容，先点「保存」');return;}
   var d=new Date();var pad=function(n){return (n<10?'0':'')+n;};
   var name='心理学第三章_备份_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+'.json';
-  var data=JSON.stringify({app:'psy_ch3',time:d.toISOString(),html:html});
+  var data=JSON.stringify({app:'psy_ch3_hlqt',time:d.toISOString(),html:html});
   var blob=new Blob([data],{type:'application/json;charset=utf-8'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download=name;a.click();URL.revokeObjectURL(a.href);tip('已备份，收好这个json文件');
@@ -517,9 +517,9 @@ function importData(){
      var j=JSON.parse(rd.result);
      var html=(j&&(typeof j.html==='string'))?j.html:null;
      if(!html){tip('不是有效的备份文件');return;}
-     if(j.app&&j.app!=='psy_ch3'){tip('这是其他章节的备份，别导错了');return;}
+     if(j.app&&j.app!=='psy_ch3_hlqt'){tip('这是其他章节的备份，别导错了');return;}
      if(!confirm('导入会覆盖当前页面的编辑内容\n（建议先「备份」当前内容）\n确定导入吗？')){return;}
-     localStorage.setItem('psy_ch3',html);
+     localStorage.setItem('psy_ch3_hlqt',html);
      location.reload();
     }catch(e){tip('备份文件读取失败');}
    };
@@ -566,7 +566,7 @@ function switchBar(w){var y=window.scrollY;var tb=document.getElementById('toolb
 
 (function(){
  var html=null;
- try{html=localStorage.getItem('psy_ch3');}catch(e){}
+ try{html=localStorage.getItem('psy_ch3_hlqt');}catch(e){}
  if(!html)return;
  var c=document.createElement('div');c.innerHTML=html;
  var nodes=Array.prototype.slice.call(c.childNodes);
